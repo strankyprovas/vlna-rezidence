@@ -54,7 +54,10 @@ nav ul a{text-decoration:none;color:#ede6dacc}nav ul a:hover{color:var(--ink)}
 <style>
 #story{position:relative;height:900vh;background:#000}
 #story .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-#story canvas{position:absolute;inset:0;width:100%;height:100%}
+#story video,#story .stop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#story .stop{opacity:0;will-change:opacity,transform}
+#story .stop:first-of-type{opacity:1}
+@media (max-aspect-ratio:1/1){#story video,#story .stop:not(:first-of-type){object-fit:contain;transform:scale(1.55)}}
 #story .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0f1a1c66 0%,#0f1a1c00 30%,#0f1a1c00 55%,#0f1a1ccc 100%);pointer-events:none}
 .cap{position:absolute;left:0;right:0;bottom:12vh;padding:0 20px;max-width:1240px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
 .cap.on{opacity:1;transform:none;pointer-events:auto}
@@ -75,7 +78,8 @@ nav ul a{text-decoration:none;color:#ede6dacc}nav ul a:hover{color:var(--ink)}
 </style>
 <section id="story" style="padding:0">
   <div class="pin">
-    <canvas id="cv" style="background:#000 url(img/stops/s0.jpg) center/cover" aria-label="Průlet nad Vltavou k rezidenci a do bytu"></canvas>
+    <video id="sv" muted playsinline preload="auto" aria-label="Průlet od domu přes řez patrem až do bytu"></video>
+    <img class="stop on" src="img/stops/s0.jpg" alt="" fetchpriority="high"><img class="stop" src="img/stops/s1.jpg" alt=""><img class="stop" src="img/stops/s2.jpg" alt=""><img class="stop" src="img/stops/s3.jpg" alt="">
     <div class="shade"></div>
     <div class="cap on" data-a="0" data-b="0.075">
       <h1>Bydlení na hladině Vltavy</h1>
@@ -211,7 +215,7 @@ nav ul a{text-decoration:none;color:#ede6dacc}nav ul a:hover{color:var(--ink)}
     <h2>Od rána do noci</h2>
     <p class="lead">Posuňte čas a sledujte, jak se nad domem setmí, rozsvítí se okna, fasáda i bazén na střeše.</p>
     <div class="dn" id="dn">
-      <canvas id="dncv" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+      <video id="dnv" muted playsinline preload="auto" poster="img/hero_day.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
       <label class="clock">☀<input type="range" id="hour" min="0" max="1000" value="0" aria-label="Čas dne"><b id="hourL">15:00</b>☾</label>
     </div>
   </div>
@@ -416,33 +420,31 @@ poly.addEventListener('click',e=>{const p=e.target.closest('polygon');if(p)openF
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openFloor(+b.dataset.f)});
 
 // --- scroll story (frame sequence)
-const SN=303,SEG=[0,120,211,302],SET=innerWidth>900?'hd':'sd';
-// timeline: holds on crisp stills, video frames only during transitions
+// timeline: crisp stills at stops, scrubbed high-quality video between them
 const TL=[{h:0,a:0,b:.14},{t:0,a:.14,b:.32},{h:1,a:.32,b:.44},{t:1,a:.44,b:.58},{h:2,a:.58,b:.70},{t:2,a:.70,b:.86},{h:3,a:.86,b:1.001}];
-const cv=$('#cv'),cx=cv.getContext('2d'),NS=Math.ceil(SN/8),sheets=new Array(NS);let loaded=0,lastKey='';
-const ok=im=>im&&im.complete&&im.naturalWidth;
-const stops=[0,1,2,3].map(i=>{const im=new Image();im.onload=()=>{lastKey='';onScroll()};im.src=`img/stops/s${i}.jpg`;return im});
-const geo=(c,fw,fh,fill,z)=>{const cov=Math.max(c.width/fw,c.height/fh),con=Math.min(c.width/fw,c.height/fh),s=(fill?cov:Math.min(cov,con*1.7))*(z||1),w=fw*s,h=fh*s;return[(c.width-w)/2,(c.height-h)*(fill?.5:.42),w,h]};
-const paint=(ctx,c,im,sy,fw,fh,fill,z)=>{const[x,y,w,h]=geo(c,fw,fh,fill,z);ctx.drawImage(im,0,sy,fw,fh,x,y,w,h)};
-const drawFrame=(ctx,c,im,row,fill)=>{const fw=im.naturalWidth,fh=im.naturalHeight/8;ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height);paint(ctx,c,im,row*fh,fw,fh,fill)};
-const drawStill=(k,alpha,z)=>{const im=stops[k];if(!ok(im))return false;cx.globalAlpha=alpha;paint(cx,cv,im,0,im.naturalWidth,im.naturalHeight,k===0,z);cx.globalAlpha=1;return true};
-const frameAt=i=>{i=Math.max(0,Math.min(SN-1,i));if(ok(sheets[i>>3]))return i;for(let d=1;d<SN;d++){if(i-d>=0&&ok(sheets[(i-d)>>3]))return i-d;if(i+d<SN&&ok(sheets[(i+d)>>3]))return i+d}return -1};
-const sizeCv=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;lastKey='';onScroll()};
-const ldS=k=>{const im=new Image();im.decoding='async';im.onload=()=>{loaded++;$('#load').textContent=loaded<NS?`Načítám průlet ${Math.round(loaded/NS*100)} %`:'';lastKey='';onScroll();if(k===0)for(let j=1;j<NS;j++)ldS(j)};im.src=`sheets/${SET}/${String(k).padStart(3,'0')}.jpg`;sheets[k]=im};ldS(0);
+const TS=[0,8,14,20]; // seconds where each transition starts/ends in story video
+const sv=$('#sv'),stopsEl=$$('#story .stop'),portrait=matchMedia('(max-aspect-ratio:1/1)').matches;
+sv.src=innerWidth>900&&!portrait?'video/story_hd.mp4':'video/story_sd.mp4';
+let target=0,cur=0,seeking=false;
+sv.addEventListener('loadedmetadata',()=>{sv.currentTime=0.001});
+sv.addEventListener('seeked',()=>{seeking=false;$('#load').textContent=''});
+sv.addEventListener('progress',()=>{try{const e=sv.buffered.length?sv.buffered.end(sv.buffered.length-1):0;$('#load').textContent=e<sv.duration-0.5?`Načítám průlet ${Math.round(e/sv.duration*100)} %`:''}catch(_){}});
+const unlock=()=>{sv.play().then(()=>sv.pause()).catch(()=>{});removeEventListener('touchstart',unlock)};addEventListener('touchstart',unlock,{passive:true});
+const tick=()=>{if(sv.readyState>=1&&!seeking&&Math.abs(target-cur)>0.01){cur+= (target-cur)*0.35;if(Math.abs(target-cur)<0.02)cur=target;seeking=true;sv.currentTime=cur}requestAnimationFrame(tick)};tick();
 const story=$('#story'),caps=$$('.cap'),bars=$$('#prog b'),BR=[0,.32,.58,.86,1];
+const setStop=(k,op,z)=>stopsEl.forEach((el,i)=>{el.style.opacity=i===k?op:0;if(i===k)el.style.transform=(portrait&&i>0?'scale(1.55) ':'')+`scale(${z})`});
 function onScroll(){const r=story.getBoundingClientRect(),tot=r.height-innerHeight,pr=Math.min(1,Math.max(0,-r.top/tot));
  const ph=TL.find(p=>pr>=p.a&&pr<p.b)||TL[TL.length-1],u=(pr-ph.a)/(ph.b-ph.a);
- let key;
- if(ph.h!==undefined){key='h'+ph.h+Math.round(u*200);if(key!==lastKey){cx.fillStyle='#000';cx.fillRect(0,0,cv.width,cv.height);
-   if(!drawStill(ph.h,1,1+u*.035)){const i=frameAt(SEG[ph.h]);if(i>=0)drawFrame(cx,cv,sheets[i>>3],i&7,i<SEG[1]-20)}}}
- else{const i0=SEG[ph.t]+(ph.t?1:0),i1=SEG[ph.t+1],want=Math.round(i0+u*(i1-i0)),i=frameAt(want);key='t'+i+'_'+Math.round(u*40);
-   if(key!==lastKey&&i>=0){drawFrame(cx,cv,sheets[i>>3],i&7,i<SEG[1]-20);
-    if(u<.12)drawStill(ph.t,1-u/.12,1.035);else if(u>.88)drawStill(ph.t+1,(u-.88)/.12,1)}}
- lastKey=key;
+ if(ph.h!==undefined){setStop(ph.h,1,1+u*.035);target=TS[ph.h]+(ph.h?-0.05:0.001)}
+ else{target=TS[ph.t]+u*(TS[ph.t+1]-TS[ph.t]);if(u<.1)setStop(ph.t,1-u/.1,1.035);else if(u>.9)setStop(ph.t+1,(u-.9)/.1,1);else setStop(-1,0,1)}
+ if(target<0.001)target=0.001;
  caps.forEach(c=>c.classList.toggle('on',pr>=+c.dataset.a&&pr<+c.dataset.b));
  $('#hint').style.opacity=pr>0.02?0:1;
  bars.forEach((b,k)=>{b.style.transform=`scaleY(${Math.min(1,Math.max(0,(pr-BR[k])/(BR[k+1]-BR[k])))})`})}
-addEventListener('scroll',onScroll,{passive:true});new ResizeObserver(sizeCv).observe(cv);
+const ok=im=>im&&im.complete&&im.naturalWidth;
+const paint=(ctx,c,im,sy,fw,fh)=>{const s=Math.max(c.width/fw,c.height/fh),w=fw*s,h=fh*s;ctx.drawImage(im,0,sy,fw,fh,(c.width-w)/2,(c.height-h)/2,w,h)};
+const drawFrame=(ctx,c,im,row)=>{const fw=im.naturalWidth,fh=im.naturalHeight/8;paint(ctx,c,im,row*fh,fw,fh)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 // --- rooms
 const rooms={
@@ -494,14 +496,14 @@ function startPano(el){if(panos.has(el))return;const im=new Image();im.src=el.da
  im.onload=draw}
 
 // --- day / night (timelapse frames)
-const DN=121,dcv=$('#dncv'),dcx=dcv.getContext('2d'),dsh=[],hour=$('#hour');let dloaded=false;
-const dsize=()=>{const q=Math.min(devicePixelRatio||1,2);dcv.width=dcv.clientWidth*q;dcv.height=dcv.clientHeight*q;ddraw()};
-const ddraw=()=>{let i=Math.round(hour.value/1000*(DN-1));while(i>0&&!ok(dsh[i>>3]))i--;if(ok(dsh[i>>3]))drawFrame(dcx,dcv,dsh[i>>3],i&7,true);
- const h=15+hour.value/1000*7;$('#hourL').textContent=`${Math.floor(h)}:${String(Math.round(h%1*4)*15%60).padStart(2,'0')}`};
-const dload=()=>{if(dloaded)return;dloaded=true;for(let k=0;k<Math.ceil(DN/8);k++){const im=new Image();im.onload=ddraw;im.src=`sheets/dnhd/${String(k).padStart(3,'0')}.jpg`;dsh[k]=im}};
+const dv=$('#dnv'),hour=$('#hour');let dset=false,dseek=false,dtarget=0;
+const dfmt=()=>{const h=15+hour.value/1000*7;$('#hourL').textContent=`${Math.floor(h)}:${String(Math.round(h%1*4)*15%60).padStart(2,'0')}`};
+const dgo=()=>{if(!dv.duration)return;dtarget=hour.value/1000*(dv.duration-0.05);if(!dseek){dseek=true;dv.currentTime=dtarget}};
+dv.addEventListener('seeked',()=>{dseek=false;if(Math.abs(dv.currentTime-dtarget)>0.04)dgo()});
+const dload=()=>{if(dset)return;dset=true;dv.src='video/daynight.mp4';dv.load()};
 new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){dload();if(!reduce&&hour.value==0)auto()}},{rootMargin:'400px'}).observe($('#dn'));
-let at=null;const auto=()=>{if(at)return;at=setInterval(()=>{hour.value=Math.min(1000,+hour.value+8);ddraw();if(+hour.value>=1000)clearInterval(at)},40)};
-hour.addEventListener('input',()=>{clearInterval(at);at=1;ddraw()});new ResizeObserver(dsize).observe(dcv);
+let at=null;const auto=()=>{if(at)return;at=setInterval(()=>{hour.value=Math.min(1000,+hour.value+6);dgo();dfmt();if(+hour.value>=1000)clearInterval(at)},40)};
+hour.addEventListener('input',()=>{clearInterval(at);at=1;dgo();dfmt()});dfmt();
 
 // --- gallery
 const G=[['int_living','Obývací pokoj s výhledem na Hrad'],['int_kitchen','Kuchyň s mramorovým ostrůvkem'],['int_bedroom','Hlavní ložnice'],['int_bath','Koupelna s kamennou vanou'],['ph_living','Penthouse: obývák s krbem'],['ph_deck','Penthouse: bazén na střeše'],['lobby','Vstupní lobby'],['aerial','Střecha z ptačí perspektivy']];

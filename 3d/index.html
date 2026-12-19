@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VLNA Rezidence · 3D prohlídka</title>
+<meta name="description" content="Interaktivní 3D prohlídka VLNA Rezidence, Praha 7 – Holešovice. Vyberte patro, prozkoumejte půdorys a projděte se místnostmi ve 360°.">
+<meta property="og:title" content="VLNA Rezidence · 3D prohlídka">
+<meta property="og:image" content="../thumb.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b0b0c%22/%3E%3Cpath d=%22M6 20c4-6 6-6 10 0s6 6 10 0%22 stroke=%22%23c9a77c%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--glass:rgba(18,18,20,.62);--glass2:rgba(28,28,31,.78);--line:rgba(255,255,255,.12);--ink:#f4f1ec;--mute:rgba(244,241,236,.62);--acc:#c9a77c;--acc2:#e3c79f;--r:16px;--top:64px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:500 14px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line)}
+#app{position:fixed;inset:0;overflow:hidden}
+
+/* top bar */
+#top{position:absolute;z-index:40;left:0;right:0;top:0;padding:calc(14px + var(--sat)) 22px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;pointer-events:none}
+#top>*{pointer-events:auto}
+.logo{display:flex;flex-direction:column;line-height:1.1;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.logo b{font:600 13px Manrope;letter-spacing:.32em}
+.logo b i{font-style:normal;color:var(--acc)}
+.logo span{font-size:11px;color:var(--mute);letter-spacing:.08em;margin-top:4px;transition:opacity .3s}
+#tabs{display:flex;gap:2px;padding:4px;border-radius:999px}
+#tabs button{padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--mute);transition:.25s;white-space:nowrap}
+#tabs button:hover{color:var(--ink)}
+#tabs button.on{background:var(--ink);color:#111}
+.cta{justify-self:end;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#111;font-weight:700;font-size:12.5px;letter-spacing:.02em;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+.cta:hover{transform:translateY(-1px);background:#fff}
+.cta svg{width:15px;height:15px}
+
+/* hint */
+#hint{position:absolute;z-index:30;left:50%;top:calc(var(--top) + 14px + var(--sat));transform:translateX(-50%);padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.06em;color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap;transition:opacity .4s,transform .4s}
+#hint i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(201,167,124,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(201,167,124,0)}100%{box-shadow:0 0 0 0 rgba(201,167,124,0)}}
+#hint.off{opacity:0;transform:translate(-50%,-8px);pointer-events:none}
+
+/* views */
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.view.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.stage{position:absolute;inset:0;overflow:hidden}
+.backdrop{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene image{transition:opacity .25s linear}
+
+/* house */
+#vHouse .scene polygon{fill:rgba(227,199,159,0);stroke:rgba(255,255,255,0);stroke-width:3;cursor:pointer;transition:fill .25s,stroke .25s}
+#vHouse .scene polygon:hover,#vHouse .scene polygon.on{fill:rgba(227,199,159,.34);stroke:rgba(255,243,225,.95)}
+#vHouse .scene polygon.dis{cursor:default}
+#vHouse .scene polygon.dis:hover{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.5)}
+.peek{position:absolute;z-index:25;width:236px;border-radius:14px;padding:8px;pointer-events:none;opacity:0;transform:translateY(6px) scale(.97);transition:opacity .22s,transform .22s}
+.peek.on{opacity:1;transform:none}
+.peek img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;display:block;background:#222}
+.peek .pt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 4px 3px}
+.peek b{display:block;font-size:13.5px}
+.peek small{display:block;font-size:11px;color:var(--mute);margin-top:1px}
+.arrow{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#111;display:grid;place-items:center}
+.arrow svg{width:13px;height:13px}
+.legend{position:absolute;z-index:20;left:22px;bottom:calc(26px + var(--sab));max-width:320px}
+.legend h1{font-size:clamp(34px,4.4vw,58px);line-height:.95;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.legend p{color:var(--mute);margin-top:10px;font-size:13px}
+.legend .k{display:flex;gap:18px;margin-top:14px;font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.legend .k b{display:block;color:var(--ink);font:500 22px 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none}
+
+/* plan */
+#vPlan .stage{display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 45%,#1b1b1e 0%,#0b0b0c 70%)}
+.pbox{position:relative;aspect-ratio:2336/1752;height:min(calc(100vh - 190px - var(--sat) - var(--sab)),calc((100vw - 60px)*.75));height:min(calc(100dvh - 190px - var(--sat) - var(--sab)),calc((100vw - 60px)*.75));margin-top:22px;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.pbox.enter{transform:scale(.94);opacity:0}
+.pbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;user-select:none;-webkit-user-drag:none}
+.pbox .night{opacity:0}
+.pbox .shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 60% at 50% 50%,transparent 50%,rgba(11,11,12,.35))}
+.hs{position:absolute;z-index:3;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--ink);background:rgba(16,16,18,.72);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,.4);transition:transform .25s,background .25s,color .25s;animation:hsIn .5s backwards}
+.hs::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,255,255,.35);animation:ring 2.6s infinite}
+.hs:hover,.hs.on{background:var(--ink);color:#111;transform:translate(-50%,-50%) scale(1.12)}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+@keyframes hsIn{from{opacity:0;transform:translate(-50%,-30%)}}
+.tip{position:absolute;z-index:26;width:250px;border-radius:14px;padding:8px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.tip.on{opacity:1;transform:none}
+.tip img{width:100%;aspect-ratio:8/3;object-fit:cover;border-radius:9px;display:block;background:#222}
+.tip .pt{display:flex;align-items:center;gap:10px;padding:9px 4px 3px}
+.tip .num{font-size:10.5px;color:var(--acc);font-weight:700;letter-spacing:.1em}
+.tip b{display:block;font-size:14px}
+.tip small{display:block;font-size:11px;color:var(--mute)}
+.tip em{display:block;font-style:normal;font-size:10px;color:var(--acc2);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.tip .arrow{margin-left:auto}
+
+/* side panel */
+#side{position:absolute;z-index:30;right:22px;top:calc(var(--top) + 14px + var(--sat));width:272px;border-radius:var(--r);overflow:hidden;transition:opacity .4s,transform .4s}
+#side.off{opacity:0;transform:translateX(12px);pointer-events:none}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px}
+.sh span{color:var(--mute)}
+.fsel{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:600;font-size:12px}
+.fsel svg{width:12px;height:12px;transition:transform .25s}
+.fsel[aria-expanded=true] svg{transform:rotate(180deg)}
+.flist{display:none;padding:6px;border-bottom:1px solid var(--line);max-height:44vh;overflow:auto}
+.flist.on{display:block}
+.flist button{display:flex;width:100%;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:9px;font-size:12.5px;text-align:left}
+.flist button small{color:var(--mute);font-size:11px}
+.flist button:hover,.flist button.on{background:rgba(255,255,255,.08)}
+.flist button.on{color:var(--acc2)}
+.unit{padding:14px 14px 10px}
+.unit h3{font-size:24px;line-height:1}
+.unit .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.unit .meta span{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.unit .price{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:11px;color:var(--mute)}
+.unit .price b{font:500 21px 'Cormorant Garamond',serif;color:var(--ink)}
+.rooms{padding:4px 6px 8px;max-height:calc(100vh - 380px);overflow:auto}
+.rooms button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:10px;text-align:left;transition:background .2s}
+.rooms button:hover,.rooms button.on{background:rgba(255,255,255,.08)}
+.rooms img{width:52px;height:30px;object-fit:cover;border-radius:6px;flex:none;background:#222}
+.rooms b{display:block;font-size:12.5px;font-weight:600}
+.rooms small{display:block;font-size:10.5px;color:var(--mute)}
+.rooms i{font-style:normal;font-size:10px;color:var(--acc);font-weight:700;width:16px;flex:none}
+#sideToggle{display:none}
+
+/* time slider */
+#time{position:absolute;z-index:30;left:50%;bottom:calc(22px + var(--sab));transform:translateX(-50%);width:min(440px,calc(100vw - 40px));padding:12px 18px;border-radius:999px;display:flex;align-items:center;gap:14px;transition:opacity .4s,transform .4s}
+#time.off{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+#time svg{width:17px;height:17px;flex:none;color:var(--mute)}
+.trk{position:relative;flex:1;height:22px;display:flex;align-items:center}
+.trk input{width:100%;appearance:none;-webkit-appearance:none;background:transparent;height:22px;cursor:pointer;position:relative;z-index:2}
+.trk input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#f3d7a8,#c9a77c 55%,#4a5d86 85%,#1e2540)}
+.trk input::-moz-range-track{height:2px;background:linear-gradient(90deg,#f3d7a8,#c9a77c 55%,#4a5d86 85%,#1e2540)}
+.trk input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;margin-top:-7px;box-shadow:0 0 0 4px rgba(255,255,255,.18),0 2px 10px rgba(0,0,0,.4)}
+.trk input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.clock{position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);white-space:nowrap;pointer-events:none}
+
+/* arrival */
+#vArr .hsA{position:absolute;z-index:5;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:rgba(16,16,18,.6);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.25s}
+#vArr .hsA::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(255,255,255,.4);animation:ring 2.6s infinite}
+#vArr .hsA:hover{background:var(--ink);color:#111;transform:translate(-50%,-50%) scale(1.1)}
+.arrBar{position:absolute;z-index:20;left:0;right:0;bottom:0;padding:70px 22px calc(22px + var(--sab));background:linear-gradient(transparent,rgba(8,8,9,.82) 55%);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.arrBar .ttl small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.arrBar .ttl h2{font-size:clamp(30px,3.6vw,46px);line-height:1;margin-top:6px}
+.arrBar .ttl p{font-size:12.5px;color:var(--mute);margin-top:6px}
+.cards{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px;max-width:min(860px,64vw)}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:none;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;border-radius:13px;text-align:left;transition:.25s}
+.card:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.card img{width:74px;height:46px;object-fit:cover;border-radius:8px;background:#222}
+.card b{display:block;font-size:12.5px;white-space:nowrap}
+.card small{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap}
+
+/* transition video */
+#trans{position:absolute;inset:0;z-index:35;background:#000;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#trans.on{opacity:1;visibility:visible;transition:opacity .35s}
+#trans video{width:100%;height:100%;object-fit:cover}
+#skip{position:absolute;right:22px;bottom:calc(24px + var(--sab));padding:9px 16px;border-radius:999px;font-size:12px;font-weight:600}
+#tprog{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);width:0}
+
+/* pano modal */
+#pano{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(6,6,7,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+#pano.on{opacity:1;visibility:visible;transition:opacity .45s}
+.pwin{position:relative;width:min(1180px,calc(100vw - 48px));height:min(72vh,calc((100vw - 48px)*.56));border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 120px rgba(0,0,0,.6);transform:scale(.94);transition:transform .55s cubic-bezier(.2,.8,.2,1);background:#111}
+#pano.on .pwin{transform:none}
+#pv{position:absolute;inset:0;background-repeat:repeat-x;cursor:grab;touch-action:none;transition:opacity .5s}
+#pv.drag{cursor:grabbing}
+#pv.load{opacity:0}
+.pwin .vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 60%,rgba(0,0,0,.72))}
+.comp{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:11px;padding:6px 14px 6px 6px;border-radius:999px}
+.dial{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.dial::before{content:"S";position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:700;color:var(--acc)}
+.needle{position:absolute;inset:0;transition:transform .08s linear}
+.needle::before{content:"";position:absolute;left:50%;top:7px;width:2px;height:15px;margin-left:-1px;border-radius:2px;background:linear-gradient(var(--acc2),transparent)}
+.needle::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:conic-gradient(from -45deg,rgba(227,199,159,.45) 0 90deg,transparent 90deg)}
+.comp b{display:block;font-size:17px;font-weight:600;line-height:1}
+.comp small{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.comp small i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e5484d;margin-right:5px;vertical-align:1px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.px{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.px svg{width:15px;height:15px}
+.pinfo{position:absolute;left:22px;right:22px;bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+.pinfo>*{pointer-events:auto}
+.crumb{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pinfo h3{font-size:clamp(26px,3vw,40px);line-height:1;margin-top:6px}
+.pinfo p{font-size:12.5px;color:var(--mute);margin-top:6px}
+.pnav{display:flex;gap:8px;align-items:center}
+.pnav .circ{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.pnav .circ svg{width:14px;height:14px}
+.pnav .cta{padding:11px 18px}
+.drag-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;font-size:12px;pointer-events:none;transition:opacity .6s}
+.drag-hint svg{width:18px;height:18px;animation:sway 1.8s ease-in-out infinite}
+@keyframes sway{50%{transform:translateX(8px)}}
+.spin{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:var(--acc2);animation:rot 1s linear infinite;opacity:0;transition:opacity .3s}
+.spin.on{opacity:1}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* booking */
+#book{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(6,6,7,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;padding:20px}
+#book.on{opacity:1;visibility:visible;transition:opacity .35s}
+.bwin{position:relative;width:min(440px,100%);border-radius:20px;padding:26px;background:#141416;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.bwin h3{font-size:32px;line-height:1}
+.bwin>p{color:var(--mute);font-size:13px;margin-top:8px}
+.bwin form{display:grid;gap:10px;margin-top:18px}
+.bwin label{display:grid;gap:5px;font-size:11px;color:var(--mute);letter-spacing:.06em}
+.bwin input,.bwin select{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:#1c1c1f;font-size:14px;outline:none;transition:border .2s}
+.bwin input:focus,.bwin select:focus{border-color:var(--acc)}
+.bwin .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bwin .cta{justify-self:stretch;justify-content:center;margin-top:6px;padding:13px}
+.bwin .ok{display:none;text-align:center;padding:20px 0 6px}
+.bwin .ok b{display:block;font:500 28px 'Cormorant Garamond',serif}
+.bwin .ok p{color:var(--mute);margin-top:6px}
+.bwin.done form{display:none}.bwin.done .ok{display:block}
+.bwin .px{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.bwin .back{display:block;margin-top:14px;font-size:12px;color:var(--mute);text-align:center;text-decoration:none}
+.bwin .back:hover{color:var(--ink)}
+
+/* loader */
+#load{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--bg);transition:opacity .9s,visibility 0s .9s}
+#load.off{opacity:0;visibility:hidden}
+#load .in{text-align:center}
+#load b{font:600 15px Manrope;letter-spacing:.5em;padding-left:.5em}
+#load b i{font-style:normal;color:var(--acc)}
+#load small{display:block;margin-top:10px;font-size:11px;color:var(--mute);letter-spacing:.2em;text-transform:uppercase}
+#load .bar{width:160px;height:1px;background:rgba(255,255,255,.12);margin:22px auto 0;overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+
+/* responsive */
+@media (max-width:900px){
+ #top{grid-template-columns:1fr auto;row-gap:10px;padding-left:16px;padding-right:16px}
+ #tabs{grid-column:1/-1;grid-row:2;justify-self:center}
+ :root{--top:104px}
+ .cta .lbl{display:none}.cta{padding:10px 12px}
+ .cards{max-width:100%}
+ .arrBar{flex-direction:column;align-items:stretch;gap:14px;padding:60px 16px calc(16px + var(--sab))}
+}
+@media (max-width:760px){
+ #side{left:12px;right:12px;width:auto;top:auto;bottom:calc(86px + var(--sab));border-radius:14px}
+ #side .unit,#side .rooms{display:none}
+ #side.open .rooms{display:block;max-height:34vh}
+ #side.open .unit{display:block;padding:12px 14px 6px}
+ #side.open .unit .price{display:none}
+ #sideToggle{display:flex}
+ .legend{left:16px;right:16px;bottom:calc(92px + var(--sab));max-width:none}
+ .legend p{display:none}
+ .legend .k{gap:14px}
+ #time{bottom:calc(16px + var(--sab))}
+ .tip{display:none}
+ .pwin{width:100vw;height:100dvh;border-radius:0;border:0}
+ .pinfo{flex-direction:column;align-items:flex-start;bottom:calc(20px + var(--sab))}
+ .comp{top:calc(16px + var(--sat))}.px{top:calc(16px + var(--sat))}
+ #hint{font-size:11px;padding:8px 14px}
+ .pbox{height:min(calc(100dvh - 330px - var(--sat) - var(--sab)),calc((100vw - 24px)*.75));margin-top:-40px}
+ #tabs button{padding:7px 12px;font-size:12px}
+ #vHouse .backdrop{filter:blur(22px) brightness(.5)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="load"><div class="in"><b>VLN<i>A</i></b><small>Rezidence · 3D prohlídka</small><div class="bar"><i id="lbar"></i></div></div></div>
+
+<div id="app">
+ <header id="top">
+  <div class="logo"><b>VLN<i>A</i> · REZIDENCE</b><span id="sub">Praha 7 · Holešovice</span></div>
+  <nav id="tabs" class="glass" aria-label="Pohledy">
+   <button data-v="house" class="on">Dům</button>
+   <button data-v="apt">Byt</button>
+   <button data-v="ph">Penthouse</button>
+   <button data-v="arr">Příjezd</button>
+  </nav>
+  <button class="cta" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span class="lbl">Domluvit prohlídku</span></button>
+ </header>
+
+ <div id="hint" class="glass"><i></i><span>Vyberte patro na domě</span></div>
+
+ <!-- HOUSE -->
+ <section class="view on" id="vHouse">
+  <div class="stage">
+   <div class="backdrop" style="background-image:url(../img/hero_dusk.jpg)"></div>
+   <div class="sw" style="position:absolute;inset:0"><svg class="scene" id="houseSvg" viewBox="0 0 2400 1350">
+    <image href="../img/hero_day.jpg" width="2400" height="1350"/>
+    <image href="../img/hero_dusk.jpg" width="2400" height="1350" id="hDusk"/>
+    <image href="../img/hero_night.jpg" width="2400" height="1350" id="hNight" opacity="0"/>
+    <g id="poly"></g>
+   </svg></div>
+  </div>
+  <div class="peek glass" id="peek"><img alt=""><div class="pt"><div><b></b><small></small></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+  <div class="legend">
+   <h1 class="serif">Bydlení<br>u Vltavy</h1>
+   <p>Sedm podlaží, 21 rezidencí a dva penthousy se střešním bazénem. Najeďte na patro a klikněte.</p>
+   <div class="k"><div><b>21</b>rezidencí</div><div><b>7</b>podlaží</div><div><b>2027</b>dokončení</div></div>
+  </div>
+ </section>
+
+ <!-- PLAN -->
+ <section class="view" id="vPlan">
+  <div class="stage">
+   <div class="pbox" id="pbox">
+    <img class="day" id="pDay" alt="Půdorys">
+    <img class="night" id="pNight" alt="">
+    <div class="shade"></div>
+   </div>
+  </div>
+  <div class="tip glass" id="tip"><img alt=""><div class="pt"><div><span class="num"></span><b></b><small></small><em>Klikněte pro 360° pohled</em></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+ </section>
+
+ <!-- ARRIVAL -->
+ <section class="view" id="vArr">
+  <div class="stage">
+   <div class="backdrop" style="background-image:url(../img/promenade_golden.jpg)"></div>
+   <svg class="scene" id="arrSvg" viewBox="0 0 2400 1350"><image href="../img/promenade_golden.jpg" width="2400" height="1350"/></svg>
+   <div id="arrHs"></div>
+  </div>
+  <div class="arrBar">
+   <div class="ttl"><small>Příjezd · Bubenské nábřeží</small><h2 class="serif">Objevte VLNU</h2><p>Holešovice · 6 minut do centra · promenáda u vody</p></div>
+   <div class="cards" id="cards"></div>
+  </div>
+ </section>
+
+ <!-- side panel (plan) -->
+ <aside id="side" class="glass off">
+  <div class="sh"><span>Vyberte podlaží</span>
+   <button class="fsel" id="fsel" aria-expanded="false"><span id="fcur">3. podlaží</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
+   <button class="fsel" id="sideToggle" aria-label="Místnosti">Místnosti</button>
+  </div>
+  <div class="flist" id="flist"></div>
+  <div class="unit" id="unit"></div>
+  <div class="rooms" id="rooms"></div>
+ </aside>
+
+ <!-- time -->
+ <div id="time" class="glass">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <div class="trk"><span class="clock" id="clock">18:30</span><input type="range" id="tr" min="360" max="1410" step="5" value="1110" aria-label="Denní doba"></div>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+ </div>
+
+ <div id="trans"><video id="tv" muted playsinline preload="auto"></video><button id="skip" class="glass">Přeskočit ›</button><i id="tprog"></i></div>
+</div>
+
+<!-- PANO -->
+<div id="pano" role="dialog" aria-modal="true" aria-label="360° pohled">
+ <div class="pwin">
+  <div id="pv"></div>
+  <div class="spin" id="spin"></div>
+  <div class="vig"></div>
+  <div class="comp glass"><div class="dial"><div class="needle" id="needle"></div></div><div><b id="deg">0°</b><small><i></i>360° živý pohled</small></div></div>
+  <button class="px glass" id="pclose" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="drag-hint glass" id="dhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l2 2"/></svg>Táhněte pro rozhlédnutí</div>
+  <div class="pinfo">
+   <div><div class="crumb" id="pcrumb"></div><h3 class="serif" id="ptitle"></h3><p id="psub"></p></div>
+   <div class="pnav">
+    <button class="circ glass" id="pprev" aria-label="Předchozí místnost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="circ glass" id="pnext" aria-label="Další místnost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="cta" data-book><span>Domluvit prohlídku</span></button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- BOOK -->
+<div id="book" role="dialog" aria-modal="true" aria-label="Domluvit prohlídku">
+ <div class="bwin" id="bwin">
+  <button class="px" id="bclose" aria-label="Zavřít"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h3 class="serif">Domluvit prohlídku</h3>
+  <p>Ukážeme vám vzorový byt i staveniště. Ozveme se do 24 hodin.</p>
+  <form id="bform">
+   <label>Jméno a příjmení<input required name="n" autocomplete="name" placeholder="Jana Nováková"></label>
+   <div class="row"><label>Telefon<input required name="t" type="tel" autocomplete="tel" placeholder="+420 …"></label><label>E-mail<input required name="e" type="email" autocomplete="email" placeholder="jana@…"></label></div>
+   <div class="row"><label>Jednotka<select name="u" id="bunit"></select></label><label>Termín<select name="d"><option>Tento týden</option><option>Příští týden</option><option>Do měsíce</option><option>Jen informace</option></select></label></div>
+   <button class="cta" type="submit">Odeslat poptávku</button>
+  </form>
+  <div class="ok"><b>Děkujeme</b><p>Makléř VLNA vás bude kontaktovat do 24 hodin.</p></div>
+  <a class="back" href="../">Zobrazit kompletní web projektu →</a>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P='../img/pano/';
+const fmtM=n=>(n/1e6).toLocaleString('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1})+' mil. Kč';
+
+/* ---------- DATA ---------- */
+const FLOORS=[
+ {f:1,t:'Přízemí',s:'Lobby, concierge, wellness',img:'../img/th/lobby.jpg',pts:'235,815 500,805 1390,831 1390,905 500,905 235,905',dis:true},
+ {f:2,t:'2. podlaží',s:'4 rezidence · volné 2 · od 13,7 mil.',img:'../img/th/cut_floor.jpg',pts:'235,735 500,723 1390,772 1390,831 500,805 235,815'},
+ {f:3,t:'3. podlaží',s:'4 rezidence · volné 3 · od 14,2 mil.',img:'../img/th/cut_floor.jpg',pts:'235,655 500,640 1390,716 1390,772 500,723 235,735'},
+ {f:4,t:'4. podlaží',s:'4 rezidence · volné 1 · od 26,7 mil.',img:'../img/th/cut_floor.jpg',pts:'235,575 500,560 1390,659 1390,716 500,640 235,655'},
+ {f:5,t:'5. podlaží',s:'4 rezidence · volné 2 · od 15,2 mil.',img:'../img/th/cut_floor.jpg',pts:'235,495 500,480 1390,600 1390,659 500,560 235,575'},
+ {f:6,t:'6. podlaží',s:'Terasové byty · terasy až 64 m²',img:'../img/th/cut_apt.jpg',pts:'270,405 500,398 1290,545 1390,600 500,480 235,495'},
+ {f:7,t:'7. podlaží · Penthouse',s:'PH 7.01 · 236 m² · střešní bazén',img:'../img/th/cut_ph.jpg',pts:'300,330 500,322 1250,470 1290,545 500,398 270,405'}
+];
+const R=(n,t,s,x,y,img,yaw=0)=>({n,t,s,x,y,img,yaw,src:img.startsWith('pano_')&&!img.includes('/')?(['pano_living','pano_ph'].includes(img)?'../img/'+img+'.jpg':P+img+'.jpg'):img});
+const PLANS={
+ apt:{day:'../img/plan_apt_day.jpg',night:'../img/plan_apt_night.jpg',type:'4+kk',area:128,terr:'terasa 34 m²',base:23400000,
+  rooms:[
+   R('01','Obývací pokoj','38 m² · výhled na Pražský hrad',22,52,'pano_living',200),
+   R('02','Kuchyně a jídelna','24 m² · mramorový ostrůvek',45,55,'pano_apt_kitchen',90),
+   R('03','Vstupní hala','11 m² · šatní stěna na míru',46,22,'pano_apt_hall',0),
+   R('04','Hlavní ložnice','19 m² · šatna a koupelna en suite',63,24,'pano_apt_master',40),
+   R('05','Koupelna','9 m² · volně stojící vana',81,22,'pano_apt_bath',180),
+   R('06','Pokoj / pracovna','14 m² · vestavěný pracovní stůl',64,58,'pano_apt_bed2',300),
+   R('07','Pokoj pro hosty','15 m² · francouzská okna',81,62,'pano_apt_guest',180),
+   R('08','Terasa k Vltavě','34 m² · lounge a jídelní stůl',50,82,'pano_apt_terrace',180)
+  ]},
+ ph:{day:'../img/plan_ph_day.jpg',night:'../img/plan_ph_night.jpg',type:'6+kk',area:236,terr:'střecha 182 m² · bazén',base:78900000,
+  rooms:[
+   R('01','Obývací salon','64 m² · krb a výhled na Hrad',30,57,'pano_ph_living',40),
+   R('02','Pracovna s knihovnou','18 m² · panoramatické okno',30,38,'pano_ph_office',180),
+   R('03','Master suite','42 m² · šatna a lázeňská koupelna',72,57,'pano_ph_master',150),
+   R('04','Infinity bazén','14 m · vyhřívaný celoročně',30,79,'pano_ph',60),
+   R('05','Střešní lounge','182 m² · pergola a venkovní krb',73,79,'pano_ph_out',60)
+  ]}
+};
+const th=r=>P+'th_'+({pano_living:'apt_living',pano_ph:'ph_lounge'}[r.img]||r.img.replace('pano_',''))+'.jpg';
+
+/* ---------- STATE ---------- */
+let view='house',plan='apt',floor=3,curRooms=[],pIdx=0;
+const hint=(t)=>{const h=$('#hint');if(!t){h.classList.add('off');return}h.querySelector('span').textContent=t;h.classList.remove('off')};
+const sub=t=>$('#sub').textContent=t;
+
+/* ---------- FIT (cover with min visible width) ---------- */
+function fit(svg,W,H,fx,minW){
+ const r=svg.getBoundingClientRect(),a=r.width/r.height;let vw,vh;
+ if(a>W/H){vw=W;vh=W/a}else{vh=H;vw=H*a}
+ if(vw<minW){vw=minW;vh=vw/a}
+ let x=Math.max(0,Math.min(W-vw,fx-vw/2));if(vw>W)x=(W-vw)/2;
+ const y=(H-vh)/2;
+ svg.setAttribute('viewBox',`${x} ${y} ${vw} ${vh}`);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+ return {x,y,s:r.width/vw,ox:r.left,oy:r.top};
+}
+
+/* ---------- HOUSE ---------- */
+const poly=$('#poly'),peek=$('#peek');
+poly.innerHTML=FLOORS.map(f=>`<polygon points="${f.pts}" data-f="${f.f}" class="${f.dis?'dis':''}"/>`).join('');
+function fitHouse(){const g=fit($('#houseSvg'),2400,1350,830,innerWidth<760?1250:0),sw=$('#vHouse .sw'),hh=sw.clientHeight;
+ const t=Math.max(0,-g.y*g.s/hh*100),b=Math.min(100,(1350-g.y)*g.s/hh*100);
+ const m=t>0.5?`linear-gradient(transparent ${t}%,#000 ${t+9}%,#000 ${b-9}%,transparent ${b}%)`:'none';sw.style.webkitMaskImage=sw.style.maskImage=m}
+let peekF=0;
+function showPeek(fn,p,cx,cy){const f=FLOORS.find(x=>x.f==fn);
+ if(peekF!==f.f){peekF=f.f;peek.querySelector('img').src=f.img;peek.querySelector('b').textContent=f.t;peek.querySelector('small').textContent=f.s+(matchMedia('(hover:none)').matches&&!f.dis?' · klepněte znovu':'');peek.querySelector('.arrow').style.display=f.dis?'none':''}
+ $$('#poly polygon').forEach(q=>q.classList.toggle('on',q===p));
+ const w=236,x=Math.max(12,Math.min(cx+18,innerWidth-w-12)),y=Math.max(110,Math.min(cy-150,innerHeight-240));
+ peek.style.left=x+'px';peek.style.top=y+'px';peek.classList.add('on')}
+poly.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const p=e.target.closest('polygon');if(p)showPeek(+p.dataset.f,p,e.clientX,e.clientY)});
+poly.addEventListener('pointerleave',()=>{peek.classList.remove('on');$$('#poly polygon').forEach(q=>q.classList.remove('on'));peekF=0});
+poly.addEventListener('click',e=>{const p=e.target.closest('polygon');if(!p)return;const f=+p.dataset.f;
+ if(f===1){hint('Přízemí: lobby, concierge a wellness – vyberte obytné patro');return}
+ if(matchMedia('(hover:none)').matches&&peekF!==f){showPeek(f,p,e.clientX,e.clientY);return}
+ peek.classList.remove('on');openFloor(f,true)});
+
+/* ---------- TRANSITION ---------- */
+const tv=$('#tv'),trans=$('#trans');let tTok=0;
+function playTrans(src){return new Promise(res=>{const tok=++tTok;
+ if(reduce)return res();
+ tv.src=src;tv.currentTime=0;trans.classList.add('on');
+ const end=()=>{if(tok!==tTok)return;tv.onended=null;cancelAnimationFrame(raf);trans.classList.remove('on');setTimeout(()=>tv.pause(),500);res()};
+ let raf;const prog=()=>{if(tv.duration)$('#tprog').style.width=(tv.currentTime/tv.duration*100)+'%';raf=requestAnimationFrame(prog)};prog();
+ tv.onended=end;$('#skip').onclick=end;
+ tv.play().catch(end);
+ setTimeout(()=>{if(tv.paused&&tok===tTok&&tv.currentTime===0)end()},2500);
+})}
+
+/* ---------- PLAN ---------- */
+const pbox=$('#pbox'),tip=$('#tip');
+function unitName(){return plan==='ph'?'Penthouse 7.01':`Rezidence ${floor}.02`}
+function floorName(){return plan==='ph'?'7. podlaží':`${floor}. podlaží`}
+function renderPlan(){
+ const d=PLANS[plan];curRooms=d.rooms;
+ $('#pDay').src=d.day;$('#pNight').src=d.night;
+ $$('.hs').forEach(h=>h.remove());
+ d.rooms.forEach((r,i)=>{const b=document.createElement('button');b.className='hs';b.textContent=r.n;b.style.left=r.x+'%';b.style.top=r.y+'%';b.style.animationDelay=(.15+i*.06)+'s';b.dataset.i=i;b.setAttribute('aria-label',r.t);pbox.appendChild(b)});
+ $('#fcur').textContent=floorName();
+ const price=plan==='ph'?d.base:d.base+(floor-2)*700000;
+ $('#unit').innerHTML=`<h3 class="serif">${unitName()}</h3><div class="meta"><span>${d.type}</span><span>${d.area} m²</span><span>${d.terr}</span><span style="color:#8fd19e;border-color:rgba(143,209,158,.35)">Volný</span></div><div class="price">Cena vč. DPH<b>${fmtM(price)}</b></div>`;
+ $('#rooms').innerHTML=d.rooms.map((r,i)=>`<button data-i="${i}"><i>${r.n}</i><img src="${th(r)}" alt="" loading="lazy"><span><b>${esc(r.t)}</b><small>${esc(r.s)}</small></span></button>`).join('');
+ $('#flist').innerHTML=[7,6,5,4,3,2].map(f=>`<button data-f="${f}" class="${(plan==='ph'&&f===7)||(plan==='apt'&&f===floor)?'on':''}">${f===7?'7. podlaží · Penthouse':f+'. podlaží'}<small>${f===7?'236 m²':'Rezidence '+f+'.02'}</small></button>`).join('');
+ sub(`${floorName()} · ${unitName()}`);
+ pbox.classList.add('enter');requestAnimationFrame(()=>requestAnimationFrame(()=>pbox.classList.remove('enter')));
+ applyTime();
+}
+pbox.addEventListener('pointerover',e=>{const h=e.target.closest('.hs');if(!h)return;const r=curRooms[h.dataset.i];
+ tip.querySelector('img').src=th(r);tip.querySelector('.num').textContent='MÍSTNOST '+r.n;tip.querySelector('b').textContent=r.t;tip.querySelector('small').textContent=r.s;
+ const b=h.getBoundingClientRect();let x=b.right+12,y=b.top-30;if(x+260>innerWidth)x=b.left-262;if(y+170>innerHeight)y=innerHeight-180;
+ tip.style.left=x+'px';tip.style.top=Math.max(70,y)+'px';tip.classList.add('on');
+ $$('#rooms button').forEach(q=>q.classList.toggle('on',q.dataset.i===h.dataset.i))});
+pbox.addEventListener('pointerout',e=>{if(e.target.closest('.hs')){tip.classList.remove('on');$$('#rooms button').forEach(q=>q.classList.remove('on'))}});
+pbox.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){tip.classList.remove('on');openPano(curRooms,+h.dataset.i)}});
+$('#rooms').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openPano(curRooms,+b.dataset.i)});
+$('#rooms').addEventListener('pointerover',e=>{const b=e.target.closest('button');$$('.hs').forEach(h=>h.classList.toggle('on',b&&h.dataset.i===b.dataset.i))});
+$('#rooms').addEventListener('pointerleave',()=>$$('.hs').forEach(h=>h.classList.remove('on')));
+$('#fsel').onclick=()=>{const o=$('#flist').classList.toggle('on');$('#fsel').setAttribute('aria-expanded',o)};
+$('#sideToggle').onclick=()=>$('#side').classList.toggle('open');
+$('#flist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#flist').classList.remove('on');$('#fsel').setAttribute('aria-expanded',false);
+ const f=+b.dataset.f;if(f===7){plan='ph'}else{plan='apt';floor=f}setTabs(plan);renderPlan()});
+
+async function openFloor(f,withVideo){
+ if(f===7){plan='ph'}else{plan='apt';floor=f}
+ if(withVideo){hint(null);await playTrans(plan==='ph'?'../video/trans_ph.mp4':'../video/trans_apt.mp4')}
+ go(plan);
+}
+
+/* ---------- TIME ---------- */
+const tr=$('#tr'),clock=$('#clock');
+const ramp=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+function applyTime(){
+ const m=+tr.value,h=m/60;
+ clock.textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ clock.style.left=((m-tr.min)/(tr.max-tr.min)*100)+'%';
+ const dusk=ramp(h,14.5,18.5),night=ramp(h,19.2,21.8),morn=1-ramp(h,6,7.5);
+ $('#hDusk').setAttribute('opacity',Math.max(dusk,morn*.8));$('#hNight').setAttribute('opacity',night);
+ $('#pNight').style.opacity=Math.max(ramp(h,17.5,21),morn*.7);
+}
+tr.addEventListener('input',applyTime);
+
+/* ---------- ARRIVAL ---------- */
+const ARR=[{n:'01',x:640,y:670,t:'Rezidence 3.02',a:()=>openFloor(3,true)},{n:'02',x:1185,y:310,t:'Střešní bazén',a:()=>openPano(PLANS.ph.rooms,3)},{n:'03',x:900,y:230,t:'Penthouse 7.01',a:()=>openFloor(7,true)}];
+const CARDS=[['apt',0],['apt',1],['apt',3],['ph',0],['ph',3],['apt',7]];
+$('#cards').innerHTML=CARDS.map(([p,i],k)=>{const r=PLANS[p].rooms[i];return `<button class="card glass" data-k="${k}"><img src="${th(r)}" alt="" loading="lazy"><span><b>${esc(r.t)}</b><small>${p==='ph'?'Penthouse':'Rezidence'} · 360°</small></span></button>`}).join('');
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const [p,i]=CARDS[b.dataset.k];plan=p;if(p==='apt')floor=3;openPano(PLANS[p].rooms,i)});
+$('#arrHs').innerHTML=ARR.map((a,i)=>`<button class="hsA" data-i="${i}" title="${a.t}">${a.n}</button>`).join('');
+$('#arrHs').addEventListener('click',e=>{const b=e.target.closest('.hsA');if(b)ARR[b.dataset.i].a()});
+function fitArr(){const g=fit($('#arrSvg'),2400,1350,innerWidth<760?915:800,0);$$('.hsA').forEach((b,i)=>{const a=ARR[i];b.style.left=((a.x-g.x)*g.s)+'px';b.style.top=((a.y-g.y)*g.s)+'px'})}
+
+/* ---------- VIEW SWITCH ---------- */
+function setTabs(v){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function go(v){
+ view=v;setTabs(v);peek.classList.remove('on');tip.classList.remove('on');
+ const isPlan=v==='apt'||v==='ph';
+ $('#vHouse').classList.toggle('on',v==='house');$('#vPlan').classList.toggle('on',isPlan);$('#vArr').classList.toggle('on',v==='arr');
+ $('#side').classList.toggle('off',!isPlan);$('#time').classList.toggle('off',v==='arr');
+ if(isPlan){plan=v;renderPlan();hint('Klikněte na místnost pro 360° pohled')}
+ else if(v==='house'){sub('Praha 7 · Holešovice');hint('Vyberte patro na domě');fitHouse()}
+ else{sub('Příjezd · Bubenské nábřeží');hint(innerWidth<760?null:'Prozkoumejte rezidenci');requestAnimationFrame(fitArr)}
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==view)go(b.dataset.v)});
+
+/* ---------- PANO VIEWER ---------- */
+const pv=$('#pv'),pano=$('#pano');
+let yaw=0,pitch=0,zoom=1.3,vel=0,drag=null,auto=true,imgR=4,lastT=0,pRaf=0,pList=[];
+function pDraw(){
+ const w=pv.clientWidth,h=pv.clientHeight;
+ const bh=Math.max(h*zoom,w/imgR*1.02),bw=bh*imgR;
+ const maxP=(bh-h)/2;pitch=Math.max(-maxP,Math.min(maxP,pitch));
+ const x=w/2-((yaw%360+360)%360)/360*bw;
+ pv.style.backgroundSize=`${bw}px ${bh}px`;pv.style.backgroundPosition=`${x}px ${(h-bh)/2+pitch}px`;
+ const d=Math.round(((yaw%360)+360)%360);$('#deg').textContent=d+'°';$('#needle').style.transform=`rotate(${d}deg)`;
+}
+function pLoop(t){const dt=Math.min(50,t-(lastT||t))/1000;lastT=t;
+ if(!drag){if(Math.abs(vel)>.01){yaw+=vel;vel*=.93}else if(auto&&!reduce)yaw+=4*dt}
+ pDraw();pRaf=requestAnimationFrame(pLoop)}
+function loadPano(i){
+ pIdx=(i+pList.length)%pList.length;const r=pList[pIdx];
+ const isPh=pList===PLANS.ph.rooms;
+ $('#pcrumb').textContent=`VLNA · ${isPh?'7. podlaží · Penthouse':floor+'. podlaží · Rezidence '+floor+'.02'} · Místnost ${r.n}`;
+ $('#ptitle').textContent=r.t;$('#psub').textContent=r.s;
+ pv.classList.add('load');$('#spin').classList.add('on');
+ const im=new Image();im.onload=()=>{if(pList[pIdx]!==r)return;imgR=im.naturalWidth/im.naturalHeight;pv.style.backgroundImage=`url("${r.src}")`;yaw=r.yaw;pitch=0;vel=0;pDraw();pv.classList.remove('load');$('#spin').classList.remove('on')};im.src=r.src;
+ // preload neighbours
+ [1,-1].forEach(k=>{const n=pList[(pIdx+k+pList.length)%pList.length];new Image().src=n.src});
+}
+function openPano(list,i){pList=list;auto=true;zoom=innerWidth<760?1.05:1.3;$('#dhint').style.opacity=1;loadPano(i);pano.classList.add('on');cancelAnimationFrame(pRaf);lastT=0;pRaf=requestAnimationFrame(pLoop);setTimeout(()=>$('#dhint').style.opacity=0,2600)}
+function closePano(){pano.classList.remove('on');setTimeout(()=>cancelAnimationFrame(pRaf),460)}
+$('#pclose').onclick=closePano;pano.addEventListener('click',e=>{if(e.target===pano)closePano()});
+$('#pprev').onclick=()=>loadPano(pIdx-1);$('#pnext').onclick=()=>loadPano(pIdx+1);
+const pts=new Map();let pinch0=0,zoom0=1;
+pv.addEventListener('pointerdown',e=>{pv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);auto=false;$('#dhint').style.opacity=0;
+ if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom0=zoom;drag=null}else{drag={x:e.clientX,y:e.clientY};vel=0;pv.classList.add('drag')}});
+pv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()];zoom=Math.max(1,Math.min(2.4,zoom0*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0));return}
+ if(!drag)return;const bw=Math.max(pv.clientHeight*zoom,pv.clientWidth/imgR)*imgR;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ const dyaw=-dx/bw*360;yaw+=dyaw;vel=dyaw*.9;pitch+=dy;drag={x:e.clientX,y:e.clientY}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size){drag=null;pv.classList.remove('drag')}};
+pv.addEventListener('pointerup',up);pv.addEventListener('pointercancel',up);
+pv.addEventListener('wheel',e=>{e.preventDefault();auto=false;zoom=Math.max(1,Math.min(2.4,zoom*(1-e.deltaY*.0012)))},{passive:false});
+
+/* ---------- BOOK ---------- */
+const book=$('#book');
+$('#bunit').innerHTML=['Rezidence 3.02','Rezidence 2.02','Rezidence 4.02','Rezidence 5.02','Terasový byt 6.01','Penthouse 7.01','Zatím nevím'].map(t=>`<option>${t}</option>`).join('');
+document.addEventListener('click',e=>{if(e.target.closest('[data-book]')){$('#bwin').classList.remove('done');const cur=view==='ph'||pList===PLANS.ph.rooms&&pano.classList.contains('on')?'Penthouse 7.01':`Rezidence ${floor}.02`;[...$('#bunit').options].forEach(o=>o.selected=o.text===cur);book.classList.add('on')}});
+$('#bclose').onclick=()=>book.classList.remove('on');book.addEventListener('click',e=>{if(e.target===book)book.classList.remove('on')});
+$('#bform').addEventListener('submit',e=>{e.preventDefault();$('#bwin').classList.add('done')});
+
+/* ---------- KEYS / RESIZE ---------- */
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(book.classList.contains('on'))book.classList.remove('on');else if(pano.classList.contains('on'))closePano();else if(trans.classList.contains('on'))$('#skip').click()}
+ if(pano.classList.contains('on')){if(e.key==='ArrowRight')loadPano(pIdx+1);if(e.key==='ArrowLeft')loadPano(pIdx-1)}
+});
+addEventListener('resize',()=>{if(view==='house')fitHouse();if(view==='arr')fitArr();if(pano.classList.contains('on'))pDraw()});
+document.addEventListener('click',e=>{if(!e.target.closest('#side'))$('#flist').classList.remove('on')});
+
+/* ---------- BOOT ---------- */
+fitHouse();applyTime();
+const pre=['../img/hero_day.jpg','../img/hero_dusk.jpg','../img/hero_night.jpg','../img/plan_apt_day.jpg','../img/plan_apt_night.jpg','../img/th/cut_floor.jpg','../img/th/cut_ph.jpg'];
+let done=0;const fin=()=>{$('#load').classList.add('off');setTimeout(()=>{['../img/plan_ph_day.jpg','../img/plan_ph_night.jpg','../img/promenade_golden.jpg'].forEach(s=>new Image().src=s);const v=document.createElement('link');v.rel='preload';v.as='video';v.href='../video/trans_apt.mp4';document.head.appendChild(v)},800)};
+pre.forEach(s=>{const i=new Image();i.onload=i.onerror=()=>{done++;$('#lbar').style.width=(done/pre.length*100)+'%';if(done===pre.length)setTimeout(fin,250)};i.src=s});
+setTimeout(fin,7000);
+</script>
+</body>
+</html>

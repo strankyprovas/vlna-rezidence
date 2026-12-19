@@ -7,95 +7,104 @@
 <meta property="og:image" content="thumb.jpg">
 <meta property="og:title" content="VLNA Rezidence · ukázkový projekt StránkyProVás">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f1a1c;--bg2:#152326;--ink:#ede6da;--mut:#a9b3ae;--line:#2a3a3c;--acc:#c79b62;--stone:#e6ddcd}
+:root{color-scheme:light;--bg:#ffffff;--alt:#f2efea;--ink:#141414;--mut:#6a6763;--line:#e3ded6;--acc:#9c7347;--acc2:#c9a77c;--dark:#0e0e0e}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
-h2{font-size:clamp(34px,5vw,52px)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.04;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.4vw,68px)}
+h2 em,h1 em{font-style:italic;color:var(--acc)}
 img,video{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--acc);background:var(--acc);color:#1a1410;font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border-color:#ffffff55}
-.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.lead{color:var(--mut);font-size:17px;max-width:62ch}
-section{padding:96px 0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn.lt{background:#fff;color:var(--ink);border-color:#fff}.btn.lt:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn.gh{background:transparent;color:inherit;border-color:currentColor}.btn.gh:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn i{font-style:normal;transition:transform .25s}.btn:hover i{transform:translateX(4px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+section{padding:120px 0}
+.kick{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:18px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{color:var(--mut);font-size:18px;max-width:58ch}
 .note{font-size:13px;color:var(--mut)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+[data-r]{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+[data-r].in{opacity:1;transform:none}
+[data-r="2"]{transition-delay:.12s}[data-r="3"]{transition-delay:.24s}[data-r="4"]{transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}[data-r]{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:12px 20px;background:linear-gradient(#0f1a1ce6,#0f1a1c00)}
-nav .logo{font:600 26px "Cormorant Garamond",serif;letter-spacing:.06em;text-decoration:none}
-nav .logo small{font:500 12px Manrope;color:var(--mut);letter-spacing:0;margin-left:8px}
-nav ul{display:flex;gap:22px;list-style:none;margin:0 auto 0 0;padding:0;font-size:14px}
-nav ul a{text-decoration:none;color:#ede6dacc}nav ul a:hover{color:var(--ink)}
-@media(max-width:900px){nav ul{display:none}nav{justify-content:space-between}}
+nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:28px;padding:14px 24px;color:#fff;transition:background .35s,color .35s,box-shadow .35s,padding .35s}
+nav.solid{background:#ffffffeb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line);padding:10px 24px}
+nav .logo{font:600 28px "Cormorant Garamond",serif;letter-spacing:.08em;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+nav .logo small{font:500 12px Manrope;letter-spacing:0;opacity:.7}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 auto 0 0;padding:0;font-size:14px;font-weight:500}
+nav ul a{text-decoration:none;opacity:.85;position:relative}nav ul a:hover{opacity:1}
+nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:currentColor;transition:right .3s}nav ul a:hover::after{right:0}
+nav .tel{font-size:14px;font-weight:600;text-decoration:none}
+nav .btn{min-height:42px;padding:0 20px;background:#fff;color:var(--ink);border-color:#fff}
+nav.solid .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:1100px){nav ul,nav .tel{display:none}nav{justify-content:space-between}}
+@media(max-width:600px){nav .btn{display:none}}
 </style>
-<nav>
+<nav id="nav">
   <a class="logo" href="#story">VLNA<small>Rezidence</small></a>
   <ul>
-    <li><a href="#patra">Patra</a></li>
-    <li><a href="#byt">Byt 3+kk</a></li>
+    <li><a href="#projekt">Projekt</a></li>
+    <li><a href="#patra">Výběr bytu</a></li>
     <li><a href="#penthouse">Penthouse</a></li>
-    <li><a href="#den-noc">Den a noc</a></li>
-    <li><a href="#film">Film</a></li>
+    <li><a href="#vybaveni">Vybavení</a></li>
+    <li><a href="#galerie">Galerie</a></li>
     <li><a href="#lokalita">Lokalita</a></li>
     <li><a href="#cenik">Ceník</a></li>
   </ul>
+  <a class="tel" href="#kontakt">Prodejní centrum</a>
   <a class="btn" href="#kontakt">Domluvit prohlídku</a>
 </nav>
 
 <style>
-#story{position:relative;height:900vh;background:#000}
+#story{position:relative;height:900vh;background:#000;padding:0;color:#fff}
 #story .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 #story video,#story .stop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 #story .stop{opacity:0;will-change:opacity,transform}
 #story .stop:first-of-type{opacity:1}
 @media (max-aspect-ratio:1/1){#story video,#story .stop:not(:first-of-type){object-fit:contain;transform:scale(1.55)}}
-#story .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0f1a1c66 0%,#0f1a1c00 30%,#0f1a1c00 55%,#0f1a1ccc 100%);pointer-events:none}
-.cap{position:absolute;left:0;right:0;bottom:12vh;padding:0 20px;max-width:1240px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
+#story .shade{position:absolute;inset:0;background:linear-gradient(180deg,#00000066 0%,#0000 28%,#0000 52%,#000000c0 100%);pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:11vh;padding:0 24px;max-width:1280px;margin:0 auto;opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s;pointer-events:none}
 .cap.on{opacity:1;transform:none;pointer-events:auto}
-.cap h1{font-size:clamp(46px,8vw,104px);max-width:12ch}
-.cap h2{font-size:clamp(36px,5.5vw,68px);max-width:16ch}
-.cap p{font-size:18px;color:#ede6dadd;max-width:50ch;margin:14px 0 22px}
+.cap h1{font-size:clamp(52px,8.6vw,124px);max-width:11ch;font-weight:400}
+.cap h2{font-size:clamp(40px,5.6vw,76px);max-width:15ch;font-weight:400}
+.cap p{font-size:18px;color:#ffffffdd;max-width:48ch;margin:16px 0 26px}
 .cap.r{text-align:right}.cap.r h2,.cap.r p{margin-left:auto}
-.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:26px;padding-top:20px;border-top:1px solid #ffffff2a}
-.facts b{display:block;font:500 30px "Cormorant Garamond",serif;color:var(--stone)}
-.facts span{font-size:13px;color:var(--mut)}
-.prog{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
-.prog i{width:3px;height:34px;border-radius:2px;background:#ffffff33;overflow:hidden;position:relative}
-.prog i b{position:absolute;inset:0;background:var(--acc);transform-origin:top;transform:scaleY(0)}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:#ede6dabb;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .4s}
-.hint::after{content:"";width:1px;height:28px;background:linear-gradient(#ede6da,#ede6da00);animation:dr 1.6s infinite}
+.cap .num{font:400 15px Manrope;opacity:.8;margin-bottom:10px;display:block}
+.prog{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:3}
+.prog i{width:2px;height:40px;background:#ffffff33;overflow:hidden;position:relative;display:block}
+.prog i b{position:absolute;inset:0;background:#fff;transform-origin:top;transform:scaleY(0)}
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:13px;color:#ffffffcc;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
+.hint::after{content:"";width:1px;height:34px;background:linear-gradient(#fff,#fff0);animation:dr 1.8s infinite}
 @keyframes dr{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
-.load{position:absolute;left:20px;bottom:20px;font-size:12px;color:var(--mut)}
+.load{position:absolute;left:24px;bottom:22px;font-size:12px;color:#ffffffaa}
 </style>
-<section id="story" style="padding:0">
+<section id="story">
   <div class="pin">
     <video id="sv" muted playsinline preload="auto" aria-label="Průlet od domu přes řez patrem až do bytu"></video>
     <img class="stop on" src="img/stops/s0.jpg" alt="" fetchpriority="high"><img class="stop" src="img/stops/s1.jpg" alt=""><img class="stop" src="img/stops/s2.jpg" alt=""><img class="stop" src="img/stops/s3.jpg" alt="">
     <div class="shade"></div>
     <div class="cap on" data-a="0" data-b="0.075">
-      <h1>Bydlení na hladině Vltavy</h1>
-      <p>Dvacet jedna rezidencí a dva penthousy s bazénem na střeše. Praha 7 – Holešovice, přímo na nábřeží s výhledem na Hradčany.</p>
-      <a class="btn" href="#patra">Vybrat patro</a>
-      <div class="facts">
-        <div><b>21</b><span>bytů 2+kk až 6+kk</span></div>
-        <div><b>7</b><span>podlaží nad nábřežím</span></div>
-        <div><b>74–236 m²</b><span>obytné plochy</span></div>
-        <div><b>Q4 2028</b><span>plánované dokončení</span></div>
-      </div>
+      <span class="num">Praha 7 – Holešovice · nábřeží Vltavy</span>
+      <h1>Bydlení na hladině <em style="color:#e3c9a2">Vltavy</em></h1>
+      <p>21 rezidencí a dva penthousy s bazénem na střeše. Výhled na Hradčany z každého podlaží.</p>
+      <a class="btn lt" href="#patra">Vybrat byt <i>→</i></a>
     </div>
-    <div class="cap r" data-a="0.075" data-b="0.14"><h2>Travertin, sklo a bronz</h2><p>Sedm podlaží, ustupující terasy a střešní zahrada s bazénem nad řekou.</p></div>
-    <div class="cap" data-a="0.33" data-b="0.44"><h2>Každé patro jako na dlani</h2><p>Čtyři byty na podlaží, každý s terasou nebo balkonem k Vltavě.</p></div>
-    <div class="cap r" data-a="0.59" data-b="0.70"><h2>Byt 3+kk na nároží</h2><p>128 m² obytné plochy a 34 m² terasy po celé délce fasády.</p></div>
-    <div class="cap" data-a="0.87" data-b="1.01"><h2>Vstupte dovnitř</h2><p>Scrollujte dál a klikněte na kteroukoli místnost v půdorysu.</p></div>
+    <div class="cap r" data-a="0.075" data-b="0.14"><span class="num">01 · Architektura</span><h2>Travertin, sklo a bronz</h2><p>Sedm podlaží, ustupující terasy a střešní zahrada s bazénem nad řekou.</p></div>
+    <div class="cap" data-a="0.33" data-b="0.44"><span class="num">02 · Dispozice</span><h2>Každé patro jako na dlani</h2><p>Čtyři byty na podlaží, každý s terasou nebo balkonem k Vltavě.</p></div>
+    <div class="cap r" data-a="0.59" data-b="0.70"><span class="num">03 · Byt X.02</span><h2>3+kk na nároží</h2><p>128 m² obytné plochy a 34 m² terasy po celé délce fasády.</p></div>
+    <div class="cap" data-a="0.87" data-b="1.01"><span class="num">04 · Půdorys</span><h2>Vstupte dovnitř</h2><p>Scrollujte dál a klikněte na kteroukoli místnost.</p></div>
     <div class="prog" id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
     <div class="hint" id="hint">Scrollujte</div>
     <div class="load" id="load"></div>
@@ -103,100 +112,186 @@ nav ul a{text-decoration:none;color:#ede6dacc}nav ul a:hover{color:var(--ink)}
 </section>
 
 <style>
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 16px}
-.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Manrope;cursor:pointer}
-.tabs button.on{background:var(--stone);color:#1a1410;border-color:var(--stone)}
-.stage{position:relative;border-radius:16px;overflow:hidden;background:#1c1c1c;aspect-ratio:16/10}
-.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s}
+.mq{background:var(--ink);color:#fff;overflow:hidden;padding:20px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:56px;animation:mq 40s linear infinite;font:400 26px "Cormorant Garamond",serif}
+.mq span::after{content:"✦";margin-left:56px;color:var(--acc2);font-size:16px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+#projekt .g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:80px;align-items:center}
+@media(max-width:960px){#projekt .g{grid-template-columns:minmax(0,1fr);gap:48px}}
+#projekt h2{margin-bottom:26px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}
+.stats b{display:block;font:400 clamp(44px,5vw,64px)/1 "Cormorant Garamond",serif}
+.stats span{font-size:14px;color:var(--mut)}
+.ph{position:relative;border-radius:4px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+#projekt .ph{aspect-ratio:4/5}
+.badge{position:absolute;left:24px;bottom:24px;background:#fff;padding:18px 22px;border-radius:4px;max-width:250px;font-size:14px;box-shadow:0 20px 50px #0002}
+.badge b{display:block;font:500 28px "Cormorant Garamond",serif;line-height:1.1;margin-bottom:4px}
+</style>
+<section id="projekt">
+  <div class="wrap g">
+    <div>
+      <div class="kick" data-r>O projektu</div>
+      <h2 data-r>Adresa, která se na Vltavě <em>neopakuje</em></h2>
+      <p class="lead" data-r="2">VLNA stojí přímo na holešovickém nábřeží, deset minut od Starého Města. Fasáda z travertinu, prosklené terasy a střešní zahrada s bazénem vytvářejí dům, který se z řeky odráží jako vlna.</p>
+      <p class="lead" data-r="3">Každý byt má venkovní prostor orientovaný k vodě, světlou výšku od 2,9 m a podlahové vytápění s chlazením stropem.</p>
+      <div class="stats" data-r="3">
+        <div><b data-count="21">0</b><span>rezidencí a penthousů</span></div>
+        <div><b data-count="1240" data-suf=" m²">0</b><span>teras a střešních zahrad</span></div>
+        <div><b data-count="14" data-suf=" m">0</b><span>dlouhý bazén na střeše</span></div>
+        <div><b data-count="2028" data-plain="1">0</b><span>plánované dokončení</span></div>
+      </div>
+    </div>
+    <div class="ph" data-r="2"><img src="img/aerial.jpg" alt="Rezidence VLNA z ptačí perspektivy se střešním bazénem" data-px loading="lazy">
+      <div class="badge"><b>Střešní bazén</b>14 metrů nad řekou s výhledem na Pražský hrad</div></div>
+  </div>
+</section>
+
+<style>
+.arch{background:var(--alt)}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:72px;align-items:center;margin-bottom:110px}
+.row:last-child{margin-bottom:0}
+.row.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.row.rev .ph{order:2}
+@media(max-width:960px){.row,.row.rev{grid-template-columns:minmax(0,1fr);gap:32px;margin-bottom:72px}.row.rev .ph{order:0}}
+.row .ph{aspect-ratio:16/11}
+.row h3{font-size:clamp(32px,3.6vw,46px);margin-bottom:18px}
+.row ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.row li{display:flex;gap:14px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:15px}
+.row li b{font:500 20px "Cormorant Garamond",serif;min-width:92px;color:var(--acc)}
+</style>
+<section class="arch">
+  <div class="wrap">
+    <div class="row">
+      <div class="ph" data-r><img src="img/promenade_golden.jpg" alt="Dům na nábřeží se stromořadím" data-px loading="lazy"></div>
+      <div><div class="kick" data-r>Architektura</div><h3 data-r>Fasáda z travertinu, která v západu slunce zlátne</h3><p class="lead" data-r="2">Svislé kamenné lamely dávají domu rytmus a stín. Dvě horní podlaží ustupují, takže vznikají velké terasy a střešní zahrada.</p>
+        <ul data-r="3"><li><b>7</b>nadzemních podlaží, z toho 2 ustupující</li><li><b>100 %</b>bytů s terasou nebo balkonem k řece</li><li><b>2,9–3,4 m</b>světlá výška místností</li></ul></div>
+    </div>
+    <div class="row rev">
+      <div class="ph" data-r><img src="img/lobby.jpg" alt="Vstupní lobby z travertinu" data-px loading="lazy"></div>
+      <div><div class="kick" data-r>Vstup</div><h3 data-r>Lobby s recepcí jako v hotelu</h3><p class="lead" data-r="2">Dvojnásobná výška, travertin, dubový strop a recepce s concierge službou. Převezme zásilky, objedná úklid a postará se o návštěvy.</p>
+        <ul data-r="3"><li><b>24/7</b>recepce a concierge</li><li><b>2</b>tiché výtahy až do garáže</li><li><b>38</b>garážových stání s nabíječkou</li></ul></div>
+    </div>
+    <div class="row">
+      <div class="ph" data-r><img src="img/ph_deck.jpg" alt="Střešní terasa s bazénem a výhledem na Hrad" data-px loading="lazy"></div>
+      <div><div class="kick" data-r>Střecha</div><h3 data-r>Bazén, zahrada a celá Praha pod vámi</h3><p class="lead" data-r="2">Penthousy mají vlastní střešní terasy s vyhřívaným infinity bazénem, venkovní kuchyní a vzrostlými olivovníky.</p>
+        <ul data-r="3"><li><b>182 m²</b>největší střešní terasa</li><li><b>14 × 3 m</b>vyhřívaný bazén</li><li><b>360°</b>výhled od Hradu po Letnou</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#patra .gg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;margin-top:48px;align-items:start}
+@media(max-width:960px){#patra .gg{grid-template-columns:minmax(0,1fr)}}
+.pick{position:relative;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 30px 80px #0002}
+.pick svg{position:absolute;inset:0;width:100%;height:100%}
+.pick polygon{fill:#c9a77c00;stroke:#ffffff00;stroke-width:3;cursor:pointer;transition:fill .25s,stroke .25s}
+.pick polygon:hover,.pick polygon.on{fill:#c9a77c66;stroke:#fff}
+.pick polygon.dis{cursor:default}
+.tip{position:absolute;z-index:3;pointer-events:none;background:#fff;color:var(--ink);border-radius:4px;padding:12px 16px;font-size:14px;min-width:200px;opacity:0;transition:opacity .2s;box-shadow:0 14px 40px #0004}
+.tip b{font:500 24px "Cormorant Garamond",serif;display:block}
+.floors{display:flex;flex-direction:column;gap:8px}
+.floors button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px Manrope;cursor:pointer;text-align:left;transition:border-color .2s,background .2s,transform .2s}
+.floors button span{font-size:13px;color:var(--mut);font-weight:500}
+.floors button.on,.floors button:hover:not(:disabled){border-color:var(--ink);transform:translateX(-4px)}
+.floors button:disabled{opacity:.55;cursor:default}
+</style>
+<section id="patra">
+  <div class="wrap">
+    <div class="kick" data-r>Výběr bytu</div>
+    <h2 data-r>Vyberte si <em>patro</em></h2>
+    <p class="lead" data-r="2">Najeďte na podlaží a uvidíte volné byty. Po kliknutí se fasáda rozloží až na řez celým patrem.</p>
+    <div class="gg">
+      <div class="pick" id="pick" data-r>
+        <img src="img/hero_dusk.jpg" alt="Fasáda domu s jednotlivými podlažími">
+        <svg viewBox="0 0 2400 1350" preserveAspectRatio="none" id="poly"></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="floors" id="floors" data-r="2"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dk{background:var(--dark);color:#fff}
+.dk .lead,.dk .note{color:#ffffffaa}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 18px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;font:600 14px Manrope;cursor:pointer}
+.dk .tabs button{border-color:#ffffff33}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dk .tabs button.on{background:#fff;color:var(--ink);border-color:#fff}
+.stage{position:relative;border-radius:4px;overflow:hidden;background:#1a1a1a;aspect-ratio:16/10}
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s}
 .view.on{opacity:1;visibility:visible}
-.view>img,.view>video{width:100%;height:100%;object-fit:contain}
+.view>img{width:100%;height:100%;object-fit:contain}
 .plan{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .plan .pw{position:relative;height:100%;aspect-ratio:4/3;max-width:100%}
 .plan .pw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s}
-.hs{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#0f1a1cd0;color:#fff;font:700 13px Manrope;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 6px #ffffff22}
-.hs:hover,.hs.on{background:var(--acc);color:#1a1410}
-.sun{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#0f1a1ccc;border:1px solid #ffffff22;border-radius:99px;padding:6px 14px;font-size:13px;z-index:4}
-.sun input{width:min(220px,40vw);accent-color:var(--acc)}
+.hs{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:#141414d9;color:#fff;font:700 12px Manrope;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 #ffffff80;animation:pu 2.6s infinite}
+.hs:hover,.hs.on{background:var(--acc2);color:#141414;animation:none}
+@keyframes pu{70%{box-shadow:0 0 0 12px #fff0}100%{box-shadow:0 0 0 0 #fff0}}
+.sun{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#141414cc;color:#fff;border-radius:99px;padding:8px 16px;font-size:13px;z-index:4;backdrop-filter:blur(8px)}
+.sun input{width:min(220px,40vw);accent-color:var(--acc2)}
 .pano{position:absolute;inset:0;background-size:auto 100%;background-repeat:repeat-x;cursor:grab;touch-action:pan-y}
 .pano:active{cursor:grabbing}
-.deg{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:10px;background:#0f1a1ccc;border-radius:99px;padding:6px 14px 6px 6px;font-size:13px}
+.deg{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:10px;background:#141414cc;color:#fff;border-radius:99px;padding:6px 14px 6px 6px;font-size:13px}
 .deg i{width:30px;height:30px;border-radius:50%;border:1px solid #ffffff55;position:relative}
-.deg i::after{content:"";position:absolute;left:50%;top:3px;width:2px;height:12px;background:var(--acc);transform-origin:50% 12px;transform:translateX(-50%) rotate(var(--r,0deg))}
-.room{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:16px;align-items:start}
-@media(max-width:900px){.room{grid-template-columns:minmax(0,1fr)}}
-.room img{border-radius:14px;width:100%;aspect-ratio:16/9;object-fit:cover}
-.room h3{font-size:32px}
-.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.spec div{background:var(--bg2);border-radius:10px;padding:10px 12px}
-.spec b{display:block;font:600 22px "Cormorant Garamond",serif;color:var(--stone)}
+.deg i::after{content:"";position:absolute;left:50%;top:3px;width:2px;height:12px;background:var(--acc2);transform-origin:50% 12px;transform:translateX(-50%) rotate(var(--r,0deg))}
+.room{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;margin-top:22px;align-items:center}
+@media(max-width:960px){.room{grid-template-columns:minmax(0,1fr)}}
+.room img{border-radius:4px;width:100%;aspect-ratio:16/9;object-fit:cover;animation:fi .6s}
+@keyframes fi{from{opacity:.2}}
+.room h3{font-size:clamp(30px,3vw,40px);margin:4px 0 10px}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.spec div{border-top:1px solid var(--line);padding-top:10px}
+.dk .spec div{border-color:#ffffff26}
+.spec b{display:block;font:500 26px "Cormorant Garamond",serif}
 .spec span{font-size:12px;color:var(--mut)}
+.dk .spec span{color:#ffffff99}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600}
+.dk .chips span{border-color:#ffffff33}
 </style>
-<section id="byt" style="padding-top:56px">
+<section id="byt" class="alt" style="background:var(--alt)">
   <div class="wrap">
-    <p class="note">Typový byt X.02 · 2.–5. podlaží · nároží k řece</p>
-    <h2>Byt 3+kk s terasou nad Vltavou</h2>
-    <p class="lead">128 m² obytné plochy a 34 m² terasy po celé délce fasády. Klikněte na čísla v půdorysu a podívejte se do jednotlivých místností.</p>
+    <div class="head2">
+      <div><div class="kick" data-r>Typový byt X.02</div><h2 data-r>3+kk s terasou <em>nad řekou</em></h2></div>
+      <div class="chips" data-r="2"><span>128 m²</span><span>terasa 34 m²</span><span>2.–5. podlaží</span><span>od 23,7 mil. Kč</span></div>
+    </div>
     <div class="tabs" data-for="apt">
       <button data-v="cut">3D řez</button>
       <button class="on" data-v="plan">Půdorys</button>
       <button data-v="pano">360° obývák</button>
     </div>
     <div class="stage" id="apt">
-      <div class="view" data-v="cut"><img src="img/cut_apt.jpg" alt="3D řez bytem 3+kk"></div>
+      <div class="view" data-v="cut"><img src="img/cut_apt.jpg" alt="3D řez bytem 3+kk" loading="lazy"></div>
       <div class="view on" data-v="plan"><div class="plan"><div class="pw"><img src="img/plan_apt_day.jpg" alt="Půdorys bytu ve dne" loading="lazy"><img class="night" src="img/plan_apt_night.jpg" alt="Půdorys bytu v noci" loading="lazy" style="opacity:0"></div></div>
-        <label class="sun">Den<input type="range" min="0" max="100" value="0" class="sunr" id="sunApt" aria-label="Den a noc v půdorysu">Noc</label></div>
+        <label class="sun">☀<input type="range" min="0" max="100" value="0" class="sunr" id="sunApt" aria-label="Den a noc v půdorysu">☾</label></div>
       <div class="view" data-v="pano"><div class="pano" data-src="img/pano_living.jpg"></div><div class="deg"><i></i><span>0°</span></div></div>
     </div>
     <div class="room" id="aptRoom"></div>
   </div>
 </section>
 
-<style>
-#patra .grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;margin-top:36px;align-items:start}
-@media(max-width:900px){#patra .grid{grid-template-columns:minmax(0,1fr)}}
-.pick{position:relative;border-radius:14px;overflow:hidden;background:#000}
-.pick svg{position:absolute;inset:0;width:100%;height:100%}
-.pick polygon{fill:#c79b6200;stroke:#c79b6200;stroke-width:3;cursor:pointer;transition:fill .25s,stroke .25s}
-.pick polygon:hover,.pick polygon.on{fill:#c79b6255;stroke:#f2d3a5}
-.pick polygon.dis{cursor:default}
-.tip{position:absolute;z-index:3;pointer-events:none;background:#0f1a1cee;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;min-width:180px;opacity:0;transition:opacity .2s}
-.tip b{font:600 22px "Cormorant Garamond",serif;display:block}
-.floors{display:flex;flex-direction:column;gap:6px}
-.floors button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 15px Manrope;cursor:pointer;text-align:left}
-.floors button span{font-size:13px;color:var(--mut)}
-.floors button.on,.floors button:hover{border-color:var(--acc)}
-.floors button.on{background:#c79b621f}
-</style>
-<section id="patra">
+<section id="penthouse" class="dk">
   <div class="wrap">
-    <h2>Vyberte si patro</h2>
-    <p class="lead">Najeďte myší na podlaží a uvidíte, které byty jsou volné. Klikněte a fasáda se rozloží až na řez celým patrem.</p>
-    <div class="grid">
-      <div class="pick" id="pick">
-        <img src="img/hero_dusk.jpg" alt="Fasáda domu s jednotlivými podlažími">
-        <svg viewBox="0 0 2400 1350" preserveAspectRatio="none" id="poly"></svg>
-        <div class="tip" id="tip"></div>
-      </div>
-      <div class="floors" id="floors"></div>
+    <div class="head2">
+      <div><div class="kick" data-r style="color:var(--acc2)">Penthouse 7.01</div><h2 data-r>Penthouse s bazénem <em style="color:var(--acc2)">nad Prahou</em></h2></div>
+      <div class="chips" data-r="2"><span>236 m²</span><span>střecha 182 m²</span><span>bazén 14 m</span><span>78,9 mil. Kč</span></div>
     </div>
-  </div>
-</section>
-
-
-<section id="penthouse" style="background:#0b1214">
-  <div class="wrap">
-    <p class="note">Penthouse 7.01 · 7. podlaží · střecha</p>
-    <h2>Penthouse s bazénem nad Prahou</h2>
-    <p class="lead">236 m² uvnitř a 182 m² střešní terasy s 14metrovým bazénem, venkovní kuchyní a výhledem od Hradu po Letnou.</p>
     <div class="tabs" data-for="ph">
       <button class="on" data-v="cut">3D řez</button>
       <button data-v="plan">Půdorys</button>
       <button data-v="pano">360° terasa</button>
     </div>
     <div class="stage" id="ph">
-      <div class="view on" data-v="cut"><img src="img/cut_ph.jpg" alt="3D řez penthousem"></div>
+      <div class="view on" data-v="cut"><img src="img/cut_ph.jpg" alt="3D řez penthousem" loading="lazy"></div>
       <div class="view" data-v="plan"><div class="plan"><div class="pw"><img src="img/plan_ph_day.jpg" alt="Půdorys penthousu ve dne" loading="lazy"><img class="night" src="img/plan_ph_night.jpg" alt="Půdorys penthousu v noci" loading="lazy" style="opacity:0"></div></div>
-        <label class="sun">Den<input type="range" min="0" max="100" value="0" class="sunr" id="sunPh" aria-label="Den a noc v půdorysu penthousu">Noc</label></div>
+        <label class="sun">☀<input type="range" min="0" max="100" value="0" class="sunr" id="sunPh" aria-label="Den a noc v půdorysu penthousu">☾</label></div>
       <div class="view" data-v="pano"><div class="pano" data-src="img/pano_ph.jpg"></div><div class="deg"><i></i><span>0°</span></div></div>
     </div>
     <div class="room" id="phRoom"></div>
@@ -204,130 +299,276 @@ nav ul a{text-decoration:none;color:#ede6dacc}nav ul a:hover{color:var(--ink)}
 </section>
 
 <style>
-#den-noc .dn{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin-top:32px;background:#000}
-.dn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .15s}
-.dn .clock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#0f1a1ccc;border:1px solid #ffffff22;border-radius:99px;padding:8px 18px;font-size:14px}
-.dn .clock b{font:600 22px "Cormorant Garamond",serif;min-width:4ch;text-align:center}
-.dn input{width:min(360px,52vw);accent-color:var(--acc)}
+#den-noc{position:relative;height:100svh;min-height:560px;padding:0;background:#000;color:#fff;overflow:hidden}
+#den-noc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#den-noc .in2{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:110px 24px 40px;max-width:1280px;margin:0 auto;background:none}
+#den-noc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000a,#0000 35%,#0000 65%,#000a);pointer-events:none;z-index:1}
+#den-noc h2{max-width:12ch}
+.clock{align-self:center;display:flex;align-items:center;gap:16px;background:#ffffff1f;border:1px solid #ffffff33;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:99px;padding:10px 22px;font-size:15px}
+.clock b{font:500 28px "Cormorant Garamond",serif;min-width:4ch;text-align:center}
+.clock input{width:min(420px,52vw);accent-color:#fff}
 </style>
 <section id="den-noc">
+  <video id="dnv" muted playsinline preload="auto" poster="img/hero_day.jpg"></video>
+  <div class="in2">
+    <div><div class="kick" style="color:#fff">Od rána do noci</div><h2>Dům, který <em style="color:#e3c9a2">svítí nad řekou</em></h2></div>
+    <label class="clock">☀<input type="range" id="hour" min="0" max="1000" value="0" aria-label="Čas dne"><b id="hourL">15:00</b>☾</label>
+  </div>
+</section>
+
+<style>
+#vybaveni .am{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+@media(max-width:960px){#vybaveni .am{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.am div{background:#fff;padding:34px 28px 30px;transition:background .3s}
+.am div:hover{background:var(--alt)}
+.am svg{width:38px;height:38px;stroke:var(--acc);fill:none;stroke-width:1.3;margin-bottom:22px}
+.am b{display:block;font:500 25px "Cormorant Garamond",serif;margin-bottom:6px}
+.am span{font-size:14px;color:var(--mut)}
+</style>
+<section id="vybaveni">
   <div class="wrap">
-    <h2>Od rána do noci</h2>
-    <p class="lead">Posuňte čas a sledujte, jak se nad domem setmí, rozsvítí se okna, fasáda i bazén na střeše.</p>
-    <div class="dn" id="dn">
-      <video id="dnv" muted playsinline preload="auto" poster="img/hero_day.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
-      <label class="clock">☀<input type="range" id="hour" min="0" max="1000" value="0" aria-label="Čas dne"><b id="hourL">15:00</b>☾</label>
+    <div class="head2"><div><div class="kick" data-r>Vybavení domu</div><h2 data-r>Služby, na které <em>nemusíte myslet</em></h2></div>
+    <p class="lead" data-r="2" style="max-width:42ch">Dům se o vás postará od recepce po garáž. Všechno je v ceně správy.</p></div>
+    <div class="am" id="am" data-r="2"></div>
+  </div>
+</section>
+
+<style>
+.std{background:var(--alt)}
+.std .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+@media(max-width:960px){.std .g{grid-template-columns:minmax(0,1fr);gap:40px}}
+.std .ph{aspect-ratio:4/5;position:sticky;top:100px}
+@media(max-width:960px){.std .ph{position:relative;top:0;aspect-ratio:16/11}}
+.acc details{border-bottom:1px solid #d6d0c6;padding:22px 0}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font:500 26px "Cormorant Garamond",serif}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:300 28px Manrope;transition:transform .3s;color:var(--acc)}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc p{margin:12px 0 0;color:var(--mut);max-width:58ch}
+</style>
+<section class="std" id="standardy">
+  <div class="wrap g">
+    <div class="ph" data-r><img src="img/int_kitchen.jpg" alt="Kuchyň s mramorovým ostrůvkem" data-px loading="lazy"></div>
+    <div>
+      <div class="kick" data-r>Standardy provedení</div>
+      <h2 data-r>Materiály, které <em>stárnou krásně</em></h2>
+      <div class="acc" data-r="2" id="stdl"></div>
     </div>
   </div>
 </section>
 
 <style>
-#film{background:#000}
-#film video{width:100%;border-radius:16px;aspect-ratio:16/9;background:#111}
+#galerie .mas{columns:3 320px;column-gap:16px;margin-top:52px}
+.mas figure{margin:0 0 16px;break-inside:avoid;position:relative;overflow:hidden;border-radius:4px;cursor:zoom-in}
+.mas img{width:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mas figure:hover img{transform:scale(1.05)}
+.mas figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-size:14px;background:linear-gradient(#0000,#000a);opacity:0;transition:opacity .3s}
+.mas figure:hover figcaption{opacity:1}
+#lb{position:fixed;inset:0;z-index:90;background:#000e;display:none;align-items:center;justify-content:center;padding:24px}
+#lb.on{display:flex}
+#lb img{max-height:88vh;border-radius:4px}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff55;background:#0008;color:#fff;font-size:22px;cursor:pointer}
+#lbx{right:20px;top:20px}#lbp{left:20px;top:50%}#lbn{right:20px;top:50%}
+#lb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fffc;font-size:14px}
+</style>
+<section id="galerie">
+  <div class="wrap">
+    <div class="head2"><div><div class="kick" data-r>Galerie</div><h2 data-r>Interiéry a <em>výhledy</em></h2></div><p class="note" data-r="2">Klikněte pro zvětšení</p></div>
+    <div class="mas" id="mas" data-r="2"></div>
+  </div>
+</section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Galerie"><img id="lbi" alt=""><p id="lbc"></p><button id="lbx" aria-label="Zavřít">✕</button><button id="lbp" aria-label="Předchozí">←</button><button id="lbn" aria-label="Další">→</button></div>
+
+<style>
+#film{background:var(--dark);color:#fff}
+#film .fw{position:relative;border-radius:4px;overflow:hidden;margin-top:44px;aspect-ratio:16/9;background:#111}
+#film video{width:100%;height:100%;object-fit:cover}
+#film .play{position:absolute;inset:0;display:grid;place-items:center;background:#0004 url(img/aerial.jpg) center/cover;border:0;cursor:pointer;color:#fff}
+#film .play span{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:26px;padding-left:6px;transition:transform .3s;box-shadow:0 0 0 14px #ffffff33}
+#film .play:hover span{transform:scale(1.08)}
 </style>
 <section id="film">
   <div class="wrap">
-    <h2>Film o domě</h2>
-    <p class="lead" style="margin-bottom:28px">Průlet nad řekou, střecha s bazénem a procházka bytem. Celé jako vizualizace, ještě před výkopem základů.</p>
-    <video src="video/film.mp4" poster="img/aerial.jpg" controls playsinline preload="none"></video>
+    <div class="head2"><div><div class="kick" style="color:var(--acc2)">Film</div><h2>VLNA za <em style="color:#e3c9a2">48 sekund</em></h2></div><p class="lead" style="max-width:40ch">Průlet nad řekou, střecha s bazénem a procházka bytem. Celé jako vizualizace, ještě před výkopem základů.</p></div>
+    <div class="fw"><video id="fv" src="video/film.mp4" controls playsinline preload="none"></video><button class="play" id="fplay" aria-label="Přehrát film"><span>▶</span></button></div>
   </div>
 </section>
 
 <style>
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:30px}
-.gal figure{flex:0 0 min(78vw,560px);margin:0;scroll-snap-align:start}
-.gal img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%}
-.gal figcaption{font-size:14px;color:var(--mut);padding-top:8px}
-.gnav{display:flex;gap:8px;margin-top:8px}
-.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+#lokalita .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:72px;align-items:center;margin-top:52px}
+@media(max-width:960px){#lokalita .g{grid-template-columns:minmax(0,1fr);gap:40px}}
+#lokalita .ph{aspect-ratio:4/3}
+.dist{display:flex;flex-direction:column}
+.dist div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dist span{font-weight:600}
+.dist em{font-style:normal;color:var(--mut);font-size:14px}
+.dist i{grid-column:1/3;height:3px;background:var(--line);position:relative;overflow:hidden}
+.dist i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.dist.in i::after{transform:none}
 </style>
-<section id="interiery">
+<section id="lokalita" style="background:var(--alt)">
   <div class="wrap">
-    <h2>Interiéry</h2>
-    <div class="gal" id="gal"></div>
-    <div class="gnav"><button id="gp" aria-label="Předchozí">←</button><button id="gn" aria-label="Další">→</button></div>
-  </div>
-</section>
-
-<style>
-#lokalita .lg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;margin-top:32px;align-items:center}
-@media(max-width:900px){#lokalita .lg{grid-template-columns:minmax(0,1fr)}}
-#lokalita img{border-radius:16px}
-.dist{display:flex;flex-direction:column;gap:12px}
-.dist div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;align-items:center;gap:12px;font-size:15px}
-.dist i{height:8px;border-radius:99px;background:var(--acc)}
-.dist em{font-style:normal;color:var(--mut);font-size:13px;text-align:right}
-@media(max-width:600px){.dist div{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.dist i{grid-column:1/3;grid-row:2}}
-</style>
-<section id="lokalita">
-  <div class="wrap">
-    <h2>Holešovice, deset minut od Starého Města</h2>
-    <div class="lg">
-      <img src="img/promenade_golden.jpg" alt="Nábřeží s promenádou" loading="lazy">
-      <div>
-        <div class="dist" id="dist"></div>
-        <p class="note" style="margin-top:14px">Časy jsou orientační.</p>
-      </div>
+    <div class="kick" data-r>Lokalita</div>
+    <h2 data-r>Holešovice, deset minut <em>od Starého Města</em></h2>
+    <div class="g">
+      <div class="ph" data-r><img src="img/promenade_golden.jpg" alt="Promenáda podél Vltavy" data-px loading="lazy"></div>
+      <div><div class="dist" id="dist"></div><p class="note" style="margin-top:14px">Časy jsou orientační.</p></div>
     </div>
   </div>
 </section>
 
 <style>
 #cenik table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
-#cenik th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line)}
-#cenik td{padding:12px 8px;border-bottom:1px solid #ffffff10}
-#cenik td:first-child{font:600 19px "Cormorant Garamond",serif}
-.flt{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.flt button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Manrope;cursor:pointer}
-.flt button.on{background:var(--stone);color:#1a1410}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font:400 13px Manrope}.stack td:empty{display:none}}
+#cenik th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:12px 10px;border-bottom:1px solid var(--ink)}
+#cenik td{padding:16px 10px;border-bottom:1px solid var(--line)}
+#cenik tr{transition:background .2s}#cenik tbody tr:hover{background:var(--alt)}
+#cenik td:first-child{font:500 21px "Cormorant Garamond",serif}
+.st{font-size:12px;padding:4px 11px;border-radius:99px;font-weight:700;white-space:nowrap}
+.st.v{background:#e3efe6;color:#245c37}.st.r{background:#f6ead8;color:#8a5a17}.st.p{background:#ececec;color:#777}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.flt button{min-height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px Manrope;cursor:pointer}
+.flt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:700px){#cenik table{font-size:14px}#cenik thead{display:none}#cenik tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}#cenik td{border:0;padding:0}#cenik td:first-child{grid-column:1/3;font-size:24px}#cenik td:not(:first-child)::before{content:attr(data-l)": ";color:var(--mut);font-size:12px}}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:80px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+@media(max-width:960px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc .f{padding:40px;display:grid;gap:22px}
+.calc label{display:grid;gap:8px;font-size:14px;font-weight:600}
+.calc label span{display:flex;justify-content:space-between;color:var(--mut);font-weight:500}
+.calc input[type=range]{accent-color:var(--acc);width:100%}
+.calc select{font:16px Manrope;padding:12px;border:1px solid var(--line);border-radius:4px;background:#fff;min-height:48px}
+.calc .r{background:var(--ink);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center}
+.calc .r b{font:400 clamp(50px,6vw,78px)/1 "Cormorant Garamond",serif;margin:10px 0 18px}
+.calc .r dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin:18px 0 0;font-size:14px;color:#ffffffbb;border-top:1px solid #ffffff26;padding-top:18px}
+.calc .r dd{margin:0;color:#fff;font-weight:600}
 </style>
-<section id="cenik" style="background:var(--bg2)">
+<section id="cenik">
   <div class="wrap">
-    <h2>Ceník a dostupnost</h2>
-    <p class="note">Ukázkové ceny fiktivního projektu, vč. DPH.</p>
+    <div class="head2"><div><div class="kick" data-r>Ceník a dostupnost</div><h2 data-r>Vyberte si <em>svůj byt</em></h2></div><p class="note" data-r="2">Ukázkové ceny fiktivního projektu vč. DPH.</p></div>
     <div class="flt" id="flt"><button class="on" data-f="all">Vše</button><button data-f="v">Jen volné</button><button data-f="2+kk">2+kk</button><button data-f="3+kk">3+kk</button><button data-f="4+kk">4+kk a větší</button></div>
     <table class="stack"><thead><tr><th>Byt</th><th>Patro</th><th>Dispozice</th><th>Plocha</th><th>Venkovní</th><th>Cena</th><th>Stav</th></tr></thead><tbody id="tb"></tbody></table>
+
+    <div class="calc" data-r>
+      <div class="f">
+        <div><div class="kick">Hypoteční kalkulačka</div><h3 style="font-size:36px">Kolik budete splácet?</h3></div>
+        <label>Byt<select id="cu"></select></label>
+        <label><span><b style="color:var(--ink)">Vlastní zdroje</b><em id="cdl" style="font-style:normal"></em></span><input type="range" id="cd" min="10" max="60" value="20"></label>
+        <label><span><b style="color:var(--ink)">Úroková sazba</b><em id="cil" style="font-style:normal"></em></span><input type="range" id="ci" min="3" max="7" step="0.05" value="4.6"></label>
+        <label><span><b style="color:var(--ink)">Doba splácení</b><em id="cyl" style="font-style:normal"></em></span><input type="range" id="cy" min="10" max="30" value="30"></label>
+      </div>
+      <div class="r" aria-live="polite">
+        <span>Měsíční splátka</span><b id="cres">0 Kč</b>
+        <dl><dt>Cena bytu</dt><dd id="cp"></dd><dt>Výše úvěru</dt><dd id="cl"></dd><dt>Celkem zaplatíte</dt><dd id="ct"></dd></dl>
+        <p class="note" style="color:#ffffff88;margin-top:18px">Orientační výpočet anuitní splátky, nejde o nabídku úvěru.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
-#kontakt .kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-@media(max-width:900px){#kontakt .kg{grid-template-columns:minmax(0,1fr)}}
-form{display:grid;gap:12px}
-form label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
-input,select,textarea{font:16px Manrope;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
-.ok{display:none;padding:18px;border-radius:12px;background:#3d6b4f33;border:1px solid #3d6b4f}
-footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+#harmonogram{background:var(--alt)}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:#cfc8bd}
+.tl div{position:relative;padding-right:20px}
+.tl div::before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:var(--alt);border:1px solid var(--ink);margin-bottom:24px;position:relative}
+.tl div.done::before{background:var(--ink)}
+.tl div.now::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 6px #9c734733}
+.tl b{display:block;font:500 30px "Cormorant Garamond",serif}
+.tl span{font-size:14px;color:var(--mut)}
+@media(max-width:800px){.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before{left:9px;right:auto;width:1px;top:0;bottom:0;height:auto}.tl div{padding-left:44px}.tl div::before{position:absolute;left:0;top:6px;margin:0}}
 </style>
-<section id="kontakt">
-  <div class="wrap kg">
-    <div>
-      <h2>Domluvte si soukromou prohlídku</h2>
-      <p class="lead">Ukážeme vám vzorový byt v prodejním centru na nábřeží a projdeme s vámi vybrané jednotky ve virtuální realitě.</p>
-      <img src="img/lobby.jpg" alt="Vstupní lobby rezidence" loading="lazy" style="border-radius:16px;margin-top:24px">
-    </div>
-    <div>
-      <form id="f">
-        <label>Jméno a příjmení<input id="fn" name="name" required autocomplete="name"></label>
-        <label>E-mail<input id="fe" name="email" type="email" required autocomplete="email"></label>
-        <label>Telefon<input id="fp" name="tel" type="tel" autocomplete="tel"></label>
-        <label>Mám zájem o<select id="fu" name="unit"></select></label>
-        <label>Zpráva<textarea id="fm" name="msg" rows="4"></textarea></label>
-        <button class="btn" type="submit">Odeslat poptávku</button>
-        <p class="note">Ukázkový formulář: nic se neodesílá.</p>
-      </form>
-      <div class="ok" id="ok">Děkujeme. Ozveme se vám do jednoho pracovního dne a domluvíme termín prohlídky.</div>
+<section id="harmonogram">
+  <div class="wrap">
+    <div class="kick" data-r>Harmonogram</div>
+    <h2 data-r>Od prvního kopnutí <em>po klíče</em></h2>
+    <div class="tl" data-r="2">
+      <div class="done"><b>Q3 2026</b><span>Územní rozhodnutí a stavební povolení</span></div>
+      <div class="now"><b>Q1 2027</b><span>Zahájení prodeje a výstavby</span></div>
+      <div><b>Q2 2028</b><span>Hrubá stavba a střešní bazén</span></div>
+      <div><b>Q4 2028</b><span>Kolaudace a předávání bytů</span></div>
+      <div><b>2029</b><span>Nastěhování, recepce v provozu</span></div>
     </div>
   </div>
 </section>
+
+<style>
+#faq .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:72px}
+@media(max-width:960px){#faq .g{grid-template-columns:minmax(0,1fr);gap:28px}}
+#faq .acc details{border-color:var(--line)}
+</style>
+<section id="faq">
+  <div class="wrap g">
+    <div><div class="kick" data-r>Časté dotazy</div><h2 data-r>Než se <em>zeptáte</em></h2></div>
+    <div class="acc" id="faql" data-r="2"></div>
+  </div>
+</section>
+
+<style>
+#kontakt{position:relative;color:#fff;background:#000;overflow:hidden}
+#kontakt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+#kontakt .g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+@media(max-width:960px){#kontakt .g{grid-template-columns:minmax(0,1fr);gap:40px}}
+#kontakt .lead{color:#ffffffcc}
+form{display:grid;gap:14px;background:#fff;color:var(--ink);padding:36px;border-radius:4px}
+form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){form .two{grid-template-columns:minmax(0,1fr)}}
+form label{display:grid;gap:6px;font-size:13px;font-weight:600}
+input,select,textarea{font:16px Manrope;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px;min-height:48px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+.ok{display:none;padding:30px;border-radius:4px;background:#fff;color:var(--ink)}
+.ok b{display:block;font:500 32px "Cormorant Garamond",serif;margin-bottom:6px}
+.kc{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}
+.kc b{display:block;font:500 24px "Cormorant Garamond",serif}
+.kc span{font-size:14px;color:#ffffffaa}
+</style>
+<section id="kontakt">
+  <img src="img/hero_night.jpg" alt="" loading="lazy">
+  <div class="wrap g">
+    <div>
+      <div class="kick" style="color:#e3c9a2" data-r>Prodejní centrum</div>
+      <h2 data-r>Domluvte si <em style="color:#e3c9a2">soukromou prohlídku</em></h2>
+      <p class="lead" data-r="2">Ukážeme vám vzorový byt, materiály v reálu a projdeme s vámi vybrané jednotky ve virtuální realitě.</p>
+      <div class="kc" data-r="3"><div><b>Po–Pá 9–19</b><span>So po domluvě</span></div><div><b>Nábřeží, Praha 7</b><span>Prodejní pavilon u stavby</span></div></div>
+    </div>
+    <div data-r="2">
+      <form id="f">
+        <div class="two"><label>Jméno a příjmení<input id="fn" name="name" required autocomplete="name"></label>
+        <label>Telefon<input id="fp" name="tel" type="tel" autocomplete="tel"></label></div>
+        <label>E-mail<input id="fe" name="email" type="email" required autocomplete="email"></label>
+        <label>Mám zájem o<select id="fu" name="unit"></select></label>
+        <label>Zpráva<textarea id="fm" name="msg" rows="3"></textarea></label>
+        <button class="btn" type="submit" style="justify-content:center">Odeslat poptávku <i>→</i></button>
+        <p class="note">Ukázkový formulář: nic se neodesílá.</p>
+      </form>
+      <div class="ok" id="ok"><b>Děkujeme.</b>Ozveme se vám do jednoho pracovního dne a domluvíme termín prohlídky.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--dark);color:#ffffffaa;padding:80px 0 40px;font-size:14px}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+@media(max-width:800px){footer .g{grid-template-columns:1fr 1fr}}
+footer .logo{font:500 44px "Cormorant Garamond",serif;letter-spacing:.08em;color:#fff}
+footer h4{color:#fff;font:600 14px Manrope;margin:0 0 14px}
+footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+footer .bt{border-top:1px solid #ffffff1f;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div><div class="logo">VLNA</div><p style="max-width:36ch">Rezidence na nábřeží Vltavy. 21 bytů a dva penthousy s bazénem na střeše.</p></div>
+      <div><h4>Projekt</h4><a href="#projekt">O projektu</a><a href="#vybaveni">Vybavení</a><a href="#standardy">Standardy</a><a href="#harmonogram">Harmonogram</a></div>
+      <div><h4>Byty</h4><a href="#patra">Výběr patra</a><a href="#byt">Byt 3+kk</a><a href="#penthouse">Penthouse</a><a href="#cenik">Ceník</a></div>
+      <div><h4>Kontakt</h4><a href="#kontakt">Prodejní centrum</a><a href="#lokalita">Lokalita</a><a href="#faq">Časté dotazy</a></div>
+    </div>
+    <div class="bt"><span>VLNA Rezidence je fiktivní ukázkový projekt. Vizualizace, videa a ceny vytvořilo studio StránkyProVás pomocí AI.</span><span>© 2026 StránkyProVás</span></div>
+  </div>
+</footer>
 
 <style>
 .units{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.unit{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:12px 14px;border-radius:10px;background:#ffffff0a;border:1px solid #ffffff14}
-.unit b{font:600 20px "Cormorant Garamond",serif}
-.unit .st{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:700}
-.st.v{background:#3d6b4f;color:#e5f5ea}.st.r{background:#7a5a2e;color:#fbe8c9}.st.p{background:#3a3f44;color:#b8c0c6}
+.unit{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:12px 14px;border-radius:4px;background:#f5f2ed;border:1px solid var(--line)}
+.unit b{font:500 22px "Cormorant Garamond",serif}
 .unit small{grid-column:2/4;color:var(--mut);font-size:13px}
 .unit a{font-size:13px;color:var(--acc);font-weight:700;text-decoration:none}
 #cine{position:fixed;inset:0;z-index:80;background:#000;display:none}
@@ -335,32 +576,32 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:13px;color
 #cine video,#cine .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 #cine .still{opacity:0;transition:opacity .4s}
 #cine .still.on{opacity:1}
-#cine .x{position:absolute;right:16px;top:16px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#0f1a1ccc;color:#fff;font-size:22px;cursor:pointer}
-#cine .skip{position:absolute;right:16px;bottom:16px;z-index:3}
-#cine .panel{position:absolute;left:16px;bottom:16px;top:auto;z-index:3;width:min(420px,calc(100% - 32px));max-height:70vh;overflow:auto;background:#0f1a1ce6;border:1px solid var(--line);border-radius:14px;padding:18px;opacity:0;transform:translateY(16px);transition:.4s;pointer-events:none}
+#cine .x{position:absolute;right:16px;top:16px;z-index:3;width:50px;height:50px;border-radius:50%;border:1px solid #ffffff44;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+#cine .skip{position:absolute;right:16px;bottom:16px;z-index:3;color:#fff}
+#cine .panel{position:absolute;left:16px;bottom:16px;z-index:3;width:min(440px,calc(100% - 32px));max-height:72vh;overflow:auto;background:#fff;color:var(--ink);border-radius:4px;padding:22px;opacity:0;transform:translateY(16px);transition:.4s;pointer-events:none}
 #cine .panel.on{opacity:1;transform:none;pointer-events:auto}
-#cine .panel h3{font-size:34px;margin-bottom:6px}
-#cine .ttl{position:absolute;left:20px;top:18px;z-index:3;font:500 clamp(28px,4vw,44px) "Cormorant Garamond",serif;text-shadow:0 2px 12px #000}
+#cine .panel h3{font-size:36px;margin-bottom:4px}
+#cine .ttl{position:absolute;left:24px;top:20px;z-index:3;color:#fff;font:500 clamp(30px,4vw,48px) "Cormorant Garamond",serif;text-shadow:0 2px 14px #000}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none}
+@media(max-width:700px){.sticky-cta.on{display:flex;justify-content:center}.sticky-cta .btn{width:100%;justify-content:center;box-shadow:0 10px 30px #0004}}
 </style>
 <div id="cine" role="dialog" aria-modal="true" aria-label="Prohlídka patra">
   <video id="cv1" muted playsinline preload="auto"></video>
   <img class="still" id="cst" alt="">
   <div class="ttl" id="cttl"></div>
   <button class="x" id="cx" aria-label="Zavřít">✕</button>
-  <button class="btn ghost skip" id="cskip">Přeskočit animaci</button>
+  <button class="btn gh skip" id="cskip">Přeskočit animaci</button>
   <div class="panel" id="cpanel"></div>
 </div>
-
-<footer>
-  <div class="wrap">VLNA Rezidence je fiktivní ukázkový projekt. Vizualizace, videa a ceny vytvořilo studio StránkyProVás pomocí AI a neodpovídají žádné skutečné stavbě.</div>
-</footer>
+<div class="sticky-cta" id="scta"><a class="btn" href="#kontakt">Domluvit prohlídku <i>→</i></a></div>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>new Intl.NumberFormat('cs-CZ').format(n);
+const fmt=n=>new Intl.NumberFormat('cs-CZ').format(Math.round(n));
 const mil=n=>(n/1e6).toLocaleString('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1})+' mil. Kč';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // --- data
 const S=['v','v','r','v','p','v','r','v','v','p','v','v','r','v','v','p','v','r','v','v','r'];
@@ -373,7 +614,6 @@ for(let f=2;f<=5;f++){const k=185000+(f-2)*7000;
 units.push({id:'PH 7.01',f:7,d:'6+kk',a:236,o:'střecha 182 m², bazén',p:78900000,s:'v',v3:true,ph:true});
 units.push({id:'PH 7.02',f:7,d:'5+kk',a:198,o:'střecha 120 m²',p:61500000,s:'r',ph:true});
 const stName={v:'Volný',r:'Rezervace',p:'Prodáno'};
-
 const floors=[
  {f:1,t:'Přízemí',k:'Lobby, recepce, wellness a fitness',pts:'235,815 500,805 1390,831 1390,905 500,905 235,905'},
  {f:2,t:'2. podlaží',pts:'235,735 500,723 1390,772 1390,831 500,805 235,815'},
@@ -383,6 +623,22 @@ const floors=[
  {f:6,t:'6. podlaží · terasové byty',pts:'270,405 500,398 1290,545 1390,600 500,480 235,495'},
  {f:7,t:'7. podlaží · penthousy',pts:'300,330 500,322 1250,470 1290,545 500,398 270,405'}
 ];
+
+// --- nav, sticky CTA
+const nav=$('#nav'),scta=$('#scta');
+const navUp=()=>{const past=scrollY>$('#story').offsetHeight-90;nav.classList.toggle('solid',past);scta.classList.toggle('on',past&&scrollY<$('#kontakt').offsetTop-innerHeight)};
+
+// --- marquee
+const MQ=['Střešní bazén 14 m','Recepce a concierge 24/7','Výhled na Pražský hrad','Wellness a fitness','Terasa u každého bytu','Garáž s nabíječkami','Podlahové topení a chlazení','Chytrá domácnost','Sklepní kóje','Promenáda u vody'];
+$('#mq').innerHTML=[...MQ,...MQ].map(t=>`<span>${t}</span>`).join('');
+
+// --- reveal + counters + parallax
+const cnt=el=>{const n=+el.dataset.count,suf=el.dataset.suf||'',plain=el.dataset.plain;if(reduce){el.textContent=(plain?n:fmt(n))+suf;return}
+ const t0=performance.now(),d=1600;const st=t=>{const k=Math.min(1,(t-t0)/d),v=n*(1-Math.pow(1-k,3));el.textContent=(plain?Math.round(v):fmt(v))+suf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(cnt);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+$$('[data-r]').forEach(el=>io.observe(el));
+const pxs=$$('[data-px]');
+const parallax=()=>{if(reduce)return;const h=innerHeight;pxs.forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=(r.top+r.height/2-h/2)/h;im.style.transform=`scale(1.12) translateY(${(-k*6).toFixed(2)}%)`})};
 
 // --- floor picker
 const poly=$('#poly'),tip=$('#tip'),fl=$('#floors');
@@ -394,9 +650,8 @@ const hi=n=>{$$('#poly polygon,#floors button').forEach(e=>e.classList.toggle('o
 poly.addEventListener('pointermove',e=>{const p=e.target.closest('polygon');if(!p){tip.style.opacity=0;hi(0);return}
  const f=floors.find(x=>x.f==+p.dataset.f);hi(f.f);const r=$('#pick').getBoundingClientRect();
  tip.innerHTML=`<b>${esc(f.t)}</b>${esc(info(f))}`;tip.style.opacity=1;
- tip.style.left=Math.min(e.clientX-r.left+16,r.width-200)+'px';tip.style.top=(e.clientY-r.top+16)+'px'});
+ tip.style.left=Math.min(e.clientX-r.left+16,r.width-220)+'px';tip.style.top=(e.clientY-r.top+16)+'px'});
 poly.addEventListener('pointerleave',()=>{tip.style.opacity=0;hi(0)});
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cine=$('#cine'),cv1=$('#cv1'),cst=$('#cst'),cpanel=$('#cpanel');let seqToken=0;
 const playClip=(src,still)=>new Promise(res=>{const tok=seqToken;cpanel.classList.remove('on');$('#cskip').style.display='';cst.classList.remove('on');
  if(reduce){cst.src=still;cst.classList.add('on');return res()}
@@ -419,38 +674,36 @@ cpanel.addEventListener('click',async e=>{const a=e.target.closest('[data-go]');
 poly.addEventListener('click',e=>{const p=e.target.closest('polygon');if(p)openFloor(+p.dataset.f)});
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openFloor(+b.dataset.f)});
 
-// --- scroll story (frame sequence)
-// timeline: crisp stills at stops, scrubbed high-quality video between them
+// --- scroll story: crisp stills at stops, scrubbed 2K video between them
 const TL=[{h:0,a:0,b:.14},{t:0,a:.14,b:.32},{h:1,a:.32,b:.44},{t:1,a:.44,b:.58},{h:2,a:.58,b:.70},{t:2,a:.70,b:.86},{h:3,a:.86,b:1.001}];
-const TS=[0,8,14,20]; // seconds where each transition starts/ends in story video
+const TS=[0,8,14,20];
 const sv=$('#sv'),stopsEl=$$('#story .stop'),portrait=matchMedia('(max-aspect-ratio:1/1)').matches;
 sv.src=innerWidth>900&&!portrait?'video/story_hd.mp4':'video/story_sd.mp4';
 let target=0,cur=0,seeking=false;
 sv.addEventListener('loadedmetadata',()=>{sv.currentTime=0.001});
-sv.addEventListener('seeked',()=>{seeking=false;$('#load').textContent=''});
+sv.addEventListener('seeked',()=>{seeking=false});
 sv.addEventListener('progress',()=>{try{const e=sv.buffered.length?sv.buffered.end(sv.buffered.length-1):0;$('#load').textContent=e<sv.duration-0.5?`Načítám průlet ${Math.round(e/sv.duration*100)} %`:''}catch(_){}});
 const unlock=()=>{sv.play().then(()=>sv.pause()).catch(()=>{});removeEventListener('touchstart',unlock)};addEventListener('touchstart',unlock,{passive:true});
-const tick=()=>{if(sv.readyState>=1&&!seeking&&Math.abs(target-cur)>0.01){cur+= (target-cur)*0.35;if(Math.abs(target-cur)<0.02)cur=target;seeking=true;sv.currentTime=cur}requestAnimationFrame(tick)};tick();
+const tick=()=>{if(sv.readyState>=1&&!seeking&&Math.abs(target-cur)>0.01){cur+=(target-cur)*0.35;if(Math.abs(target-cur)<0.02)cur=target;seeking=true;sv.currentTime=cur}requestAnimationFrame(tick)};tick();
 const story=$('#story'),caps=$$('.cap'),bars=$$('#prog b'),BR=[0,.32,.58,.86,1];
 const setStop=(k,op,z)=>stopsEl.forEach((el,i)=>{el.style.opacity=i===k?op:0;if(i===k)el.style.transform=(portrait&&i>0?'scale(1.55) ':'')+`scale(${z})`});
-function onScroll(){const r=story.getBoundingClientRect(),tot=r.height-innerHeight,pr=Math.min(1,Math.max(0,-r.top/tot));
+const onStory=()=>{const r=story.getBoundingClientRect(),tot=r.height-innerHeight,pr=Math.min(1,Math.max(0,-r.top/tot));
+ if(r.bottom<0)return;
  const ph=TL.find(p=>pr>=p.a&&pr<p.b)||TL[TL.length-1],u=(pr-ph.a)/(ph.b-ph.a);
  if(ph.h!==undefined){setStop(ph.h,1,1+u*.035);target=TS[ph.h]+(ph.h?-0.05:0.001)}
  else{target=TS[ph.t]+u*(TS[ph.t+1]-TS[ph.t]);if(u<.1)setStop(ph.t,1-u/.1,1.035);else if(u>.9)setStop(ph.t+1,(u-.9)/.1,1);else setStop(-1,0,1)}
  if(target<0.001)target=0.001;
  caps.forEach(c=>c.classList.toggle('on',pr>=+c.dataset.a&&pr<+c.dataset.b));
  $('#hint').style.opacity=pr>0.02?0:1;
- bars.forEach((b,k)=>{b.style.transform=`scaleY(${Math.min(1,Math.max(0,(pr-BR[k])/(BR[k+1]-BR[k])))})`})}
-const ok=im=>im&&im.complete&&im.naturalWidth;
-const paint=(ctx,c,im,sy,fw,fh)=>{const s=Math.max(c.width/fw,c.height/fh),w=fw*s,h=fh*s;ctx.drawImage(im,0,sy,fw,fh,(c.width-w)/2,(c.height-h)/2,w,h)};
-const drawFrame=(ctx,c,im,row)=>{const fw=im.naturalWidth,fh=im.naturalHeight/8;paint(ctx,c,im,row*fh,fw,fh)};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+ bars.forEach((b,k)=>{b.style.transform=`scaleY(${Math.min(1,Math.max(0,(pr-BR[k])/(BR[k+1]-BR[k])))})`})};
+let raf=0;const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;onStory();navUp();parallax()})};
+addEventListener('scroll',onScroll,{passive:true});onStory();navUp();parallax();
 
 // --- rooms
 const rooms={
  apt:[
   {x:23,y:55,n:'Obývací pokoj',a:'38,6 m²',img:'img/int_living.jpg',t:'Prosklená stěna na terasu a řeku, podlaha dubová rybí kost, podlahové topení a chlazení stropem.'},
-  {x:51,y:55,n:'Kuchyň s ostrůvkem',a:'16,2 m²',img:'img/int_kitchen.jpg',t:'Ostrůvek z mramoru Calacatta, spotřebiče Miele, spíž za skleněnými dvířky.'},
+  {x:51,y:55,n:'Kuchyň s ostrůvkem',a:'16,2 m²',img:'img/int_kitchen.jpg',t:'Ostrůvek z mramoru Calacatta, vestavné spotřebiče, spíž za skleněnými dvířky.'},
   {x:64,y:22,n:'Hlavní ložnice',a:'18,4 m²',img:'img/int_bedroom.jpg',t:'Šatna, vlastní koupelna a výhled na Hradčany přes celou šířku okna.'},
   {x:81,y:22,n:'Koupelna',a:'9,8 m²',img:'img/int_bath.jpg',t:'Volně stojící vana z kamene, sprchový kout, dvojumyvadlo, travertin od podlahy ke stropu.'},
   {x:64,y:57,n:'Ložnice 2',a:'13,1 m²',img:'img/cut_apt.jpg',t:'Dětský pokoj nebo pracovna s vestavnou skříní a pracovním stolem.'},
@@ -459,16 +712,16 @@ const rooms={
   {x:44,y:18,n:'Vstupní hala',a:'9,5 m²',img:'img/lobby.jpg',t:'Vestavné šatní skříně a přímý vstup z výtahové haly.'}
  ],
  ph:[
-  {x:30,y:56,n:'Obývací pokoj s krbem',a:'62 m²',img:'img/ph_living.jpg',t:'Dvojnásobná výška stropu, plynový krb v travertinové stěně, prosklení na střešní terasu.'},
+  {x:30,y:56,n:'Obývací pokoj s krbem',a:'62 m²',img:'img/ph_living.jpg',t:'Dvojnásobná výška stropu, krb v travertinové stěně, prosklení na střešní terasu.'},
   {x:49,y:55,n:'Kuchyň a jídelna',a:'34 m²',img:'img/ph_living.jpg',t:'Ostrůvek z tmavého kamene, jídelní stůl pro osm a vinotéka.'},
   {x:31,y:78,n:'Bazén na střeše',a:'14 × 3 m',img:'img/ph_deck.jpg',t:'Vyhřívaný infinity bazén s výhledem na Pražský hrad, lehátka a sprcha.'},
   {x:68,y:78,n:'Venkovní obývák',a:'48 m²',img:'img/ph_deck.jpg',t:'Venkovní kuchyně, ohniště a pergola s posezením.'},
   {x:70,y:57,n:'Master suite',a:'42 m²',img:'img/int_bedroom.jpg',t:'Ložnice, šatna a koupelna s volně stojící vanou.'},
-  {x:83,y:57,n:'Koupelna master',a:'14 m²',img:'img/int_bath.jpg',t:'Vana u okna, dvojitá sprcha, sauna na vyžádání.'},
-  {x:27,y:36,n:'Pracovna',a:'15 m²',img:'img/cut_ph.jpg',t:'Tichá pracovna s knihovnou a výhledem do zeleně.'},
+  {x:83,y:57,n:'Koupelna master',a:'14 m²',img:'img/int_bath.jpg',t:'Vana u okna, dvojitá sprcha a možnost sauny.'},
+  {x:27,y:36,n:'Pracovna',a:'15 m²',img:'img/cut_ph.jpg',t:'Tichá pracovna s knihovnou.'},
   {x:26,y:20,n:'Ložnice 2',a:'19 m²',img:'img/cut_ph.jpg',t:'S vlastní koupelnou a vstupem na boční terasu.'}
  ]};
-const showRoom=(k,i)=>{const r=rooms[k][i];$(`#${k}Room`).innerHTML=`<img src="${r.img}" alt="${esc(r.n)}"><div><p class="note">Místnost ${i+1}</p><h3>${esc(r.n)}</h3><p>${esc(r.t)}</p><div class="spec"><div><b>${esc(r.a)}</b><span>plocha</span></div><div><b>${k==='ph'?'3,4 m':'2,9 m'}</b><span>světlá výška</span></div></div></div>`;
+const showRoom=(k,i)=>{const r=rooms[k][i];$(`#${k}Room`).innerHTML=`<img src="${r.img}" alt="${esc(r.n)}"><div><p class="note">Místnost ${String(i+1).padStart(2,'0')} / ${String(rooms[k].length).padStart(2,'0')}</p><h3>${esc(r.n)}</h3><p>${esc(r.t)}</p><div class="spec"><div><b>${esc(r.a)}</b><span>plocha</span></div><div><b>${k==='ph'?'3,4 m':'2,9 m'}</b><span>světlá výška</span></div></div></div>`;
  $$(`#${k} .hs`).forEach((h,j)=>h.classList.toggle('on',j===i))};
 ['apt','ph'].forEach(k=>{const pw=$(`#${k} .pw`);pw.insertAdjacentHTML('beforeend',rooms[k].map((r,i)=>`<button class="hs" style="left:${r.x}%;top:${r.y}%" data-i="${i}" aria-label="${esc(r.n)}">${String(i+1).padStart(2,'0')}</button>`).join(''));
  pw.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b){showRoom(k,+b.dataset.i);$(`#${k}Room`).scrollIntoView({behavior:'smooth',block:'nearest'})}});
@@ -478,7 +731,7 @@ $$('.sunr').forEach(s=>s.addEventListener('input',()=>{s.closest('.view').queryS
 // --- tabs
 $$('.tabs').forEach(t=>t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=$('#'+t.dataset.for);
  t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
- st.querySelectorAll('.view').forEach(v=>{const on=v.dataset.v===b.dataset.v;v.classList.toggle('on',on);const vid=v.querySelector('video');if(vid){on?vid.play().catch(()=>{}):vid.pause()}});
+ st.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.v===b.dataset.v));
  if(b.dataset.v==='pano')startPano(st.querySelector('.pano'))}));
 
 // --- 360 pano
@@ -495,37 +748,65 @@ function startPano(el){if(panos.has(el))return;const im=new Image();im.src=el.da
  el.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){st.auto=false;st.x+=e.key==='ArrowLeft'?60:-60;draw()}});
  im.onload=draw}
 
-// --- day / night (timelapse frames)
+// --- day / night
 const dv=$('#dnv'),hour=$('#hour');let dset=false,dseek=false,dtarget=0;
 const dfmt=()=>{const h=15+hour.value/1000*7;$('#hourL').textContent=`${Math.floor(h)}:${String(Math.round(h%1*4)*15%60).padStart(2,'0')}`};
 const dgo=()=>{if(!dv.duration)return;dtarget=hour.value/1000*(dv.duration-0.05);if(!dseek){dseek=true;dv.currentTime=dtarget}};
 dv.addEventListener('seeked',()=>{dseek=false;if(Math.abs(dv.currentTime-dtarget)>0.04)dgo()});
 const dload=()=>{if(dset)return;dset=true;dv.src='video/daynight.mp4';dv.load()};
-new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){dload();if(!reduce&&hour.value==0)auto()}},{rootMargin:'400px'}).observe($('#dn'));
-let at=null;const auto=()=>{if(at)return;at=setInterval(()=>{hour.value=Math.min(1000,+hour.value+6);dgo();dfmt();if(+hour.value>=1000)clearInterval(at)},40)};
+let at=null;const auto=()=>{if(at)return;at=setInterval(()=>{hour.value=Math.min(1000,+hour.value+5);dgo();dfmt();if(+hour.value>=1000)clearInterval(at)},40)};
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){dload();if(e.intersectionRatio>.5&&!reduce&&hour.value==0)auto()}})},{threshold:[0,.55],rootMargin:'300px 0px 0px 0px'}).observe($('#den-noc'));
 hour.addEventListener('input',()=>{clearInterval(at);at=1;dgo();dfmt()});dfmt();
 
-// --- gallery
-const G=[['int_living','Obývací pokoj s výhledem na Hrad'],['int_kitchen','Kuchyň s mramorovým ostrůvkem'],['int_bedroom','Hlavní ložnice'],['int_bath','Koupelna s kamennou vanou'],['ph_living','Penthouse: obývák s krbem'],['ph_deck','Penthouse: bazén na střeše'],['lobby','Vstupní lobby'],['aerial','Střecha z ptačí perspektivy']];
-$('#gal').innerHTML=G.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
-const gs=d=>{const g=$('#gal');g.scrollBy({left:d*(g.querySelector('figure').offsetWidth+14),behavior:'smooth'})};
-$('#gp').onclick=()=>gs(-1);$('#gn').onclick=()=>gs(1);
-$('#gal').tabIndex=0;$('#gal').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')gs(-1);if(e.key==='ArrowRight')gs(1)});
+// --- amenities
+const ic={pool:'<path d="M3 17c2 0 2-1.5 4.5-1.5S9.5 17 12 17s2-1.5 4.5-1.5S18.5 17 21 17M3 21c2 0 2-1.5 4.5-1.5S9.5 21 12 21s2-1.5 4.5-1.5S18.5 21 21 21M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/>',
+ bell:'<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/>',spa:'<path d="M12 21c-5 0-8-3-8-7 3 0 6 1 8 4 2-3 5-4 8-4 0 4-3 7-8 7zM12 18c-2-3-2-8 0-12 2 4 2 9 0 12z"/>',
+ gym:'<path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/>',car:'<path d="M5 16V11l2-5h10l2 5v5M5 16h14M7 19v-3M17 19v-3M8 12h.01M16 12h.01M12 3v2"/>',
+ home:'<path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/>',box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',bike:'<path d="M6 17a3 3 0 1 0 0-.01M18 17a3 3 0 1 0 0-.01M6 17l4-8h5l3 8M10 9 8 6H6M15 9l1-3h2"/>'};
+const AM=[['pool','Střešní bazén','Vyhřívaný, s výhledem na Hrad'],['bell','Recepce 24/7','Concierge, zásilky, služby'],['spa','Wellness','Sauna, pára a relaxační zóna'],['gym','Fitness','Posilovna s výhledem do zahrady'],['car','Garáž','38 stání, nabíječka u každého'],['home','Chytrá domácnost','Topení, žaluzie a světla z mobilu'],['box','Sklepní kóje','Ke každému bytu'],['bike','Kolárna','S dílnou a nabíjením kol']];
+$('#am').innerHTML=AM.map(([i,b,s])=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg><b>${b}</b><span>${s}</span></div>`).join('');
+
+// --- standards accordion
+const STD=[['Podlahy','Třívrstvá dubová podlaha v rybím vzoru, v koupelnách honovaný travertin.'],['Koupelny','Volně stojící kamenné vany, sanitární keramika a baterie v kartáčovaném bronzu, podlahové topení.'],['Kuchyně','Ostrůvek z mramoru Calacatta, nábytek na míru do stropu, plně vestavné spotřebiče.'],['Okna a stínění','Rámy z eloxovaného hliníku s izolačním trojsklem, venkovní screenové rolety ovládané z mobilu.'],['Vytápění a chlazení','Tepelná čerpadla, podlahové topení a stropní chlazení, řízené větrání s rekuperací.'],['Výška a dveře','Světlá výška 2,9 m, v penthousech 3,4 m. Bezfalcové dveře do stropu.']];
+$('#stdl').innerHTML=STD.map(([a,b],i)=>`<details ${i?'':'open'}><summary>${a}</summary><p>${b}</p></details>`).join('');
+const FAQ=[['Kdy budou byty hotové?','Kolaudace je plánovaná na konec roku 2028, předávání bytů proběhne do jara 2029.'],['Jaká je platba při rezervaci?','Rezervační poplatek je 300 000 Kč, dalších 20 % po podpisu smlouvy o smlouvě budoucí a zbytek při předání.'],['Mohu si upravit dispozici?','Ano. Do dokončení hrubé stavby lze měnit příčky, rozvody i povrchy v rámci klientských změn.'],['Kolik stojí správa domu?','Orientačně 85 Kč za m² měsíčně včetně recepce, úklidu společných prostor a údržby bazénu.'],['Je u bytu parkování?','Ke každému bytu lze dokoupit garážové stání s nabíječkou za 1,2 mil. Kč a sklepní kóji.']];
+$('#faql').innerHTML=FAQ.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');
+
+// --- gallery + lightbox
+const G=[['int_living','Obývací pokoj s výhledem na Hrad'],['ph_deck','Penthouse: bazén na střeše'],['int_bedroom','Hlavní ložnice'],['lobby','Vstupní lobby'],['int_kitchen','Kuchyň s mramorovým ostrůvkem'],['hero_night','Dům v noci'],['int_bath','Koupelna s kamennou vanou'],['ph_living','Penthouse: obývák s krbem'],['aerial','Střecha z ptačí perspektivy']];
+$('#mas').innerHTML=G.map(([f,c],i)=>`<figure data-i="${i}" tabindex="0"><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+let li=0;const lb=$('#lb'),lbo=i=>{li=(i+G.length)%G.length;$('#lbi').src=`img/${G[li][0]}.jpg`;$('#lbi').alt=G[li][1];$('#lbc').textContent=G[li][1];lb.classList.add('on')};
+$('#mas').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)lbo(+f.dataset.i)});
+$('#mas').addEventListener('keydown',e=>{const f=e.target.closest('figure');if(f&&e.key==='Enter')lbo(+f.dataset.i)});
+$('#lbx').onclick=()=>lb.classList.remove('on');$('#lbp').onclick=()=>lbo(li-1);$('#lbn').onclick=()=>lbo(li+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')lbo(li-1);if(e.key==='ArrowRight')lbo(li+1)});
+
+// --- film
+$('#fplay').onclick=()=>{$('#fplay').remove();$('#fv').play().catch(()=>{})};
 
 // --- distances
 const D=[['Vltavská promenáda',1,'pěšky'],['Holešovická tržnice',6,'pěšky'],['Metro C Vltavská',7,'pěšky'],['Letenské sady',9,'pěšky'],['Stromovka',10,'pěšky'],['Staroměstské náměstí',14,'tramvají'],['Letiště Václava Havla',28,'autem']];
-$('#dist').innerHTML=D.map(([n,m,w])=>`<div><span>${n}</span><i style="width:${m/28*100}%"></i><em>${m} min ${w}</em></div>`).join('');
+$('#dist').innerHTML=D.map(([n,m,w])=>`<div><span>${n}</span><em>${m} min ${w}</em><i style="--w:${m/28*100}%"></i></div>`).join('');
+io.observe($('#dist'));
 
 // --- price list
 const tb=$('#tb');let flt='all';
 const drawTb=()=>{tb.innerHTML=units.filter(u=>flt==='all'||(flt==='v'?u.s==='v':flt==='4+kk'?parseInt(u.d)>=4:u.d===flt))
- .map(u=>`<tr><td data-l="Byt">${esc(u.id)}</td><td data-l="Patro">${u.f}. NP</td><td data-l="Dispozice">${u.d}</td><td data-l="Plocha">${u.a} m²</td><td data-l="Venkovní">${esc(u.o)}</td><td data-l="Cena">${u.s==='p'?'–':mil(u.p)}</td><td data-l="Stav"><span class="st ${u.s}" style="font-size:12px;padding:3px 10px;border-radius:99px;font-weight:700">${stName[u.s]}</span></td></tr>`).join('')};
+ .map(u=>`<tr><td data-l="Byt">${esc(u.id)}</td><td data-l="Patro">${u.f}. NP</td><td data-l="Dispozice">${u.d}</td><td data-l="Plocha">${u.a} m²</td><td data-l="Venkovní">${esc(u.o)}</td><td data-l="Cena">${u.s==='p'?'–':mil(u.p)}</td><td data-l="Stav"><span class="st ${u.s}">${stName[u.s]}</span></td></tr>`).join('')};
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;$$('#flt button').forEach(x=>x.classList.toggle('on',x===b));drawTb()});drawTb();
 
-// --- form
-$('#fu').innerHTML='<option value="">Zatím nevím</option>'+units.filter(u=>u.s!=='p').map(u=>`<option>${esc(u.id)} · ${u.d} · ${u.a} m²</option>`).join('');
-$('#f').addEventListener('submit',e=>{e.preventDefault();$('#f').style.display='none';$('#ok').style.display='block';$('#f').reset()});
+// --- mortgage calculator
+const free=units.filter(u=>u.s!=='p');
+$('#cu').innerHTML=free.map((u,i)=>`<option value="${i}" ${u.id==='3.02'?'selected':''}>${esc(u.id)} · ${u.d} · ${u.a} m² · ${mil(u.p)}</option>`).join('');
+const calc=()=>{const p=free[+$('#cu').value].p,d=+$('#cd').value/100,r=+$('#ci').value/100/12,n=+$('#cy').value*12,L=p*(1-d),m=L*r/(1-Math.pow(1+r,-n));
+ $('#cdl').textContent=`${Math.round(d*100)} % · ${mil(p*d)}`;$('#cil').textContent=(+$('#ci').value).toLocaleString('cs-CZ',{minimumFractionDigits:2})+' %';$('#cyl').textContent=$('#cy').value+' let';
+ $('#cres').textContent=fmt(m)+' Kč';$('#cp').textContent=mil(p);$('#cl').textContent=mil(L);$('#ct').textContent=mil(m*n+p*d)};
+['cu','cd','ci','cy'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
 
+// --- form
+$('#fu').innerHTML='<option value="">Zatím nevím</option>'+free.map(u=>`<option>${esc(u.id)} · ${u.d} · ${u.a} m²</option>`).join('');
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#f').style.display='none';$('#ok').style.display='block';$('#f').reset()});
 }
 </script>
 </body>
